@@ -1,0 +1,15 @@
+<%- include('partials/cabecera', { titulo: titulo, activo: '', sinMenu: codigo === 401 }) %>
+<section class='tarjeta'>
+    <p class='sub'>Error <%= codigo %></p>
+    <h1><%= titulo %></h1>
+    <p><%= mensaje %></p>
+    <p class='acciones'>
+        <% if (codigo === 401) { %>
+            <a class='btn btn--primario' href='/login'>Iniciar sesión</a>
+        <% } else { %>
+            <a class='btn btn--primario' href='/tours' data-volver>Volver</a>
+            <a class='btn' href='/tours'>Ir a Tours</a>
+        <% } %>
+    </p>
+</section>
+<%- include('partials/pie') %>

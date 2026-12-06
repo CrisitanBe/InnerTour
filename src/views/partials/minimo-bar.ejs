@@ -1,0 +1,4 @@
+<div class='minimo <%= faltan > 0 ? 'minimo--pendiente' : 'minimo--ok' %>' role='status'>
+  <strong><%= confirmados %> de <%= minimo %> confirmados</strong> · <%= faltan > 0 ? 'Faltan ' + faltan : 'Mínimo alcanzado' %>
+  <progress class='minimo__barra' max='<%= minimo %>' value='<%= Math.min(confirmados, minimo) %>'></progress>
+</div>

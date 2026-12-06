@@ -1,0 +1,2 @@
+<% const E = { por_confirmar: ['⏳', 'Por confirmar'], programado: ['✓', 'Programado'], realizado: ['●', 'Realizado'], cancelado: ['✕', 'Cancelado'] }; %>
+<span class='badge badge--<%= estado %>'><span aria-hidden='true'><%= E[estado][0] %></span> <%= E[estado][1] %></span>

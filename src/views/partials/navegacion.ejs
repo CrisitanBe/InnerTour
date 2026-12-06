@@ -1,0 +1,7 @@
+<% const enlaces = [['/tours', 'Tours'], ['/bus', 'Bus y cupos'], ['/personas', 'Personas'], ['/importar', 'Importar Excel'], ['/notificaciones', 'Notificaciones']]; %>
+<nav class='nav-inferior' aria-label='Principal'>
+  <% enlaces.forEach(function (e) { %>
+    <% const claseActiva = (typeof activo !== 'undefined' && activo === e[0]) ? 'activa' : ''; %>
+    <a href='<%= e[0] %>' class='<%= claseActiva %>'><%= e[1] %><% if (e[0] === '/notificaciones' && sinLeer > 0) { %><span class='contador'><%= sinLeer %></span><% } %></a>
+  <% }) %>
+</nav>
