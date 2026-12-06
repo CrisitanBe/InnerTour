@@ -1,0 +1,13 @@
+<% if (!a) { %><span></span><% } else {
+  const ocupado = Boolean(a.reserva_id);
+  const activo = Boolean(sel) && sel.id === a.id;
+  const base = '/bus?fecha=' + fecha + '&ruta=' + encodeURIComponent(ruta) + '&tour=' + tour.id;
+  const num = String(a.numero).padStart(2, '0');
+  if (mover && !ocupado && editable) { %>
+  <form method='post' action='/bus/<%= tour.id %>/asientos/<%= a.id %>/mover'>
+    <input type='hidden' name='reservaId' value='<%= mover.id %>'>
+    <button class='asiento asiento--libre' aria-label='Mover al asiento <%= a.numero %>'><%= num %></button>
+  </form>
+<% } else { %>
+  <a class='asiento <%= ocupado ? 'asiento--confirmado' : 'asiento--libre' %> <%= activo ? 'asiento--activo' : '' %>' href='<%= base %>&asiento=<%= a.id %>#panel' aria-label='Asiento <%= a.numero %>, <%= ocupado ? 'confirmado: ' + a.nombre : 'disponible' %>'><%= num %><% if (ocupado) { %><span aria-hidden='true'>✓</span><% } %></a>
+<% } } %>

@@ -7,13 +7,22 @@ const limitar = rateLimit({
   handler: (req, res) => paginaError(res, 429, 'Espera unos minutos e inténtalo de nuevo.'),
 });
 
+// ¿El POST viene de esta misma app? Se mira Sec-Fetch-Site y, si no viene, Origin o Referer.
+function mismoOrigen(req) {
+  const sitio = req.get('sec-fetch-site');
+  if (sitio === 'same-origin') return true;
+  if (sitio === 'cross-site' || sitio === 'same-site') return false;
+  for (const valor of [req.get('origin'), req.get('referer')]) {
+    try { if (valor && new URL(valor).host === req.get('host')) return true; } catch (e) { /* se ignora */ }
+  }
+  return false;
+}
+
 // Evita que otros sitios envíen formularios a la app (CSRF) y que Google la indexe
 function seguridad(req, res, next) {
   res.set('X-Robots-Tag', 'noindex, nofollow');
   if (req.method === 'GET' || req.method === 'HEAD') return next();
-  let ok = false;
-  try { ok = new URL(req.get('origin') || '').host === req.get('host'); } catch (e) { ok = false; }
-  if (ok) return next();
+  if (mismoOrigen(req)) return next();
   const err = new Error('Origen no permitido');
   err.status = 403;
   err.publico = 'No se pudo verificar que la acción viene de esta aplicación. Recarga la página e inténtalo de nuevo.';

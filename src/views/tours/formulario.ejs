@@ -1,0 +1,42 @@
+<%- include('../partials/cabecera', { titulo: modo === 'crear' ? 'Crear tour' : 'Editar tour', activo: '/tours' }) %>
+<h1><%= modo === 'crear' ? 'Crear tour' : 'Editar tour' %></h1>
+<% if (error) { %><div class='aviso aviso--error' role='alert'><%= error %></div><% } %>
+
+<form class='tarjeta formulario' method='post' action='<%= modo === 'crear' ? '/tours' : '/tours/' + t.id %>'>
+  <label>Nombre del tour
+    <input name='nombre' value='<%= t.nombre || '' %>' required minlength='3' maxlength='80'></label>
+  <label>Ruta
+    <input name='ruta' list='rutas' value='<%= t.ruta || '' %>' required maxlength='60'>
+    <datalist id='rutas'><% rutas.forEach(function (r) { %><option value='<%= r %>'><% }) %></datalist></label>
+  <label>Fecha
+    <input type='date' name='fecha' value='<%= t.fecha || '' %>' required></label>
+  <div class='fila2'>
+    <label>Hora de inicio <input type='time' name='hora_inicio' value='<%= t.hora_inicio || '' %>' required></label>
+    <label>Hora de término <input type='time' name='hora_fin' value='<%= t.hora_fin || '' %>' required></label>
+  </div>
+  <label>Bus
+    <select name='bus_id' required>
+      <% buses.forEach(function (b) { %><option value='<%= b.id %>' <%= Number(t.bus_id) === b.id ? 'selected' : '' %>><%= b.nombre %> · <%= b.capacidad %> asientos</option><% }) %>
+    </select></label>
+  <div class='fila2'>
+    <label>Cupos totales <input type='number' name='cupos_totales' min='1' max='60' value='<%= t.cupos_totales || 32 %>' required></label>
+    <label>Mínimo requerido <input type='number' name='minimo_requerido' min='1' max='60' value='<%= t.minimo_requerido || 20 %>' required></label>
+  </div>
+  <% if (modo === 'editar' && resumen) { %>
+    <%- include('../partials/minimo-bar', { confirmados: resumen.confirmados, minimo: resumen.minimo_requerido, faltan: resumen.faltan }) %>
+  <% } %>
+  <button class='btn btn--primario' type='submit'><%= modo === 'crear' ? 'Crear tour' : 'Guardar cambios' %></button>
+</form>
+
+<% if (modo === 'editar') { %>
+<section class='tarjeta acciones'>
+  <% if (t.estado === 'cancelado') { %>
+    <form method='post' action='/tours/<%= t.id %>/reactivar'><button class='btn'>Reactivar tour</button></form>
+  <% } else if (t.estado !== 'realizado') { %>
+    <form method='post' action='/tours/<%= t.id %>/cancelar' data-confirmar='¿Cancelar este tour? Se mostrará como Cancelado.'><button class='btn'>Cancelar tour</button></form>
+    <form method='post' action='/tours/<%= t.id %>/realizado'><button class='btn'>Marcar como realizado</button></form>
+  <% } %>
+  <form method='post' action='/tours/<%= t.id %>/eliminar' data-confirmar='¿Eliminar este tour definitivamente?'><button class='btn btn--peligro'>Eliminar tour</button></form>
+</section>
+<% } %>
+<%- include('../partials/pie') %>

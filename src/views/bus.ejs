@@ -1,0 +1,113 @@
+<%- include('partials/cabecera', { titulo: 'Bus y cupos', activo: '/bus' }) %>
+<h1>Bus y cupos</h1>
+<p class='sub'>Elige un tour y confirma personas directamente sobre el mapa del bus.</p>
+<form class='filtros' method='get' action='/bus'>
+  <label>Fecha <input type='date' name='fecha' value='<%= fecha %>' data-autosubmit></label>
+  <label>Ruta
+    <select name='ruta' data-autosubmit>
+      <option value=''>Todas las rutas</option>
+      <% rutas.forEach(function (r) { %><option <%= r === ruta ? 'selected' : '' %>><%= r %></option><% }) %>
+    </select>
+  </label>
+</form>
+
+<% if (!tour) { %>
+  <section class='tarjeta'><p>No hay tours para esta fecha.</p><a class='btn btn--primario' href='/tours/nuevo'>Crear tour</a></section>
+<% } else { %>
+<% const base = '/bus?fecha=' + fecha + '&ruta=' + encodeURIComponent(ruta) + '&tour=' + tour.id; %>
+<div class='rejilla-bus'>
+
+  <aside class='tarjeta'>
+    <h2>Tours del día</h2>
+    <form class='solo-movil' method='get' action='/bus'>
+      <input type='hidden' name='fecha' value='<%= fecha %>'><input type='hidden' name='ruta' value='<%= ruta %>'>
+      <select name='tour' data-autosubmit>
+        <% tours.forEach(function (t) { %><option value='<%= t.id %>' <%= t.id === tour.id ? 'selected' : '' %>><%= t.nombre %> · <%= t.hora_inicio %></option><% }) %>
+      </select>
+    </form>
+    <div class='solo-pc'>
+      <% tours.forEach(function (t) { %>
+        <a class='tour-tarjeta <%= t.id === tour.id ? 'activo' : '' %>' href='/bus?fecha=<%= fecha %>&ruta=<%= encodeURIComponent(ruta) %>&tour=<%= t.id %>'>
+          <strong><%= t.nombre %></strong>
+          <span><%= t.ruta %> · <%= fmt.horaRango(t.hora_inicio, t.hora_fin) %></span>
+          <span class='chip'><%= t.cupos_disponibles %> cupos disponibles</span>
+        </a>
+      <% }) %>
+    </div>
+  </aside>
+
+  <section class='tarjeta'>
+    <h2><%= tour.nombre %></h2>
+    <p class='sub'><%= tour.ruta %> · <%= fmt.horaRango(tour.hora_inicio, tour.hora_fin) %> · <%= tour.bus_nombre %> · <%- include('partials/estado-badge', { estado: tour.estado }) %></p>
+    <div class='fila2'>
+      <div class='tarjeta kpi'><span>Cupos disponibles</span><strong><%= tour.cupos_disponibles %></strong></div>
+      <div class='tarjeta kpi'><span>Confirmados</span><strong><%= tour.confirmados %></strong></div>
+    </div>
+    <%- include('partials/minimo-bar', { confirmados: tour.confirmados, minimo: tour.minimo_requerido, faltan: tour.faltan }) %>
+
+    <% if (sinAsiento > 0 && editable) { %>
+      <div class='aviso'>Hay <%= sinAsiento %> confirmados sin asiento.
+        <form method='post' action='/bus/<%= tour.id %>/auto'><button class='btn'>Asignar asientos automáticamente</button></form>
+      </div>
+    <% } %>
+
+    <div class='leyenda'><span>□ Disponible</span><span>■ Confirmado ✓</span></div>
+    <div class='bus'>
+      <div class='bus__frente'>▲ FRENTE · SENTIDO DE MARCHA</div>
+      <div class='bus__conductor'>Conductor</div>
+      <div class='bus__cabecera'><span>VENTANA</span><span>PASILLO</span><span></span><span>PASILLO</span><span>VENTANA</span></div>
+      <% for (let i = 0; i < asientos.length; i += 4) { %>
+        <div class='bus__fila'>
+          <%- include('partials/asiento', { a: asientos[i], tour, fecha, ruta, sel, mover, editable }) %>
+          <%- include('partials/asiento', { a: asientos[i + 1], tour, fecha, ruta, sel, mover, editable }) %>
+          <span class='pasillo'></span>
+          <%- include('partials/asiento', { a: asientos[i + 2], tour, fecha, ruta, sel, mover, editable }) %>
+          <%- include('partials/asiento', { a: asientos[i + 3], tour, fecha, ruta, sel, mover, editable }) %>
+        </div>
+      <% } %>
+      <div class='bus__atras'>PARTE TRASERA</div>
+    </div>
+  </section>
+
+  <aside class='tarjeta' id='panel'>
+    <% if (mover) { %>
+      <h2>Mover a <%= mover.nombre %></h2>
+      <p>Toca el asiento de destino en el mapa.</p>
+      <a class='btn' href='<%= base %>'>Cancelar</a>
+    <% } else if (sel && sel.reserva_id) { %>
+      <h2>Asiento <%= sel.numero %></h2>
+      <p><strong><%= sel.nombre %></strong><br><%= sel.correo %></p>
+      <% if (editable) { %>
+        <p><a class='btn' href='<%= base %>&asiento=<%= sel.id %>&mover=<%= sel.reserva_id %>#panel'>Mover a otro asiento</a></p>
+        <form method='post' action='/bus/<%= tour.id %>/reservas/<%= sel.reserva_id %>/desconfirmar' data-confirmar='¿Marcar a esta persona como sin confirmar?'>
+          <button class='btn'>Marcar como sin confirmar</button>
+        </form>
+      <% } %>
+    <% } else if (sel) { %>
+      <h2>Confirmar persona en el asiento <%= sel.numero %></h2>
+      <% if (editable) { %>
+        <form class='filtros' method='get' action='/bus'>
+          <input type='hidden' name='fecha' value='<%= fecha %>'><input type='hidden' name='ruta' value='<%= ruta %>'>
+          <input type='hidden' name='tour' value='<%= tour.id %>'><input type='hidden' name='asiento' value='<%= sel.id %>'>
+          <input name='q' value='<%= q %>' placeholder='Buscar nombre o correo'>
+          <button class='btn'>Buscar</button>
+        </form>
+        <ul class='lista'>
+          <% sinConfirmar.forEach(function (p) { %>
+            <li><span><%= p.nombre %><br><small><%= p.correo %></small></span>
+              <form method='post' action='/bus/<%= tour.id %>/asientos/<%= sel.id %>/confirmar'>
+                <input type='hidden' name='reservaId' value='<%= p.reserva_id %>'>
+                <button class='btn btn--primario'>Confirmar</button>
+              </form></li>
+          <% }) %>
+          <% if (!sinConfirmar.length) { %><li>No hay personas sin confirmar.</li><% } %>
+        </ul>
+      <% } %>
+    <% } else { %>
+      <p>Toca un asiento para confirmar a una persona o ver quién lo ocupa.</p>
+    <% } %>
+    <p><a class='btn' href='/tours/<%= tour.id %>/editar'>Editar tour</a></p>
+  </aside>
+</div>
+<% } %>
+<%- include('partials/pie') %>

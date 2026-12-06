@@ -6,6 +6,7 @@ const db = require('./db');
 const formato = require('./formato');
 const { limitar, seguridad } = require('./middleware/seguridad');
 const { exigirLogin } = require('./middleware/autenticacion');
+const acceso = require('./services/acceso.service');
 const { manejarErrores, noEncontrado } = require('./middleware/errores');
 
 const app = express();
@@ -15,9 +16,10 @@ app.set('views', path.join(__dirname, 'views'));
 app.disable('x-powered-by');
 app.locals.fmt = formato;                         // en las vistas: fmt.fechaCorta(t.fecha)
 app.locals.sinLeer = 0;
+app.locals.sesion = false;
 app.locals.nubeActiva = Boolean(config.GITHUB_TOKEN && config.GITHUB_REPO);
 
-app.use(helmet({ contentSecurityPolicy: { directives: {
+app.use(helmet({ referrerPolicy: { policy: 'same-origin' }, contentSecurityPolicy: { directives: {
   defaultSrc: [`'self'`], scriptSrc: [`'self'`], styleSrc: [`'self'`],
   imgSrc: [`'self'`, 'data:'], formAction: [`'self'`],
   upgradeInsecureRequests: config.NODE_ENV === 'production' ? [] : null,
@@ -29,7 +31,11 @@ app.use('/js', express.static(path.join(__dirname, '..', 'public', 'js')));
 app.get('/salud', (req, res) => res.send('OK'));
 app.get('/robots.txt', (req, res) => res.type('text/plain')
   .send(['User-agent: *', 'Disallow: /'].join(String.fromCharCode(10))));
-
+  
+app.use((req, res, next) => {                     // ¿hay sesión? Lo usan el menú y el pie de página
+  res.locals.sesion = acceso.haySesion(req);
+  next();
+});
 app.use(limitar);
 app.use(seguridad);
 

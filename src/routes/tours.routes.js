@@ -1,2 +1,67 @@
 const router = require('express').Router();
+const ts = require('../services/tours.service');
+const { hoyISO, esFecha } = require('../formato');
+const { ErrorNegocio } = require('../middleware/errores');
+
+router.param('id', (req, res, next, valor) => {
+  if (!/^[0-9]+$/.test(valor)) return next(new ErrorNegocio('Dirección no válida.', 404));
+  next();
+});
+
+const formulario = (modo, t, error) => ({
+  modo, t, error, buses: ts.buses(), rutas: ts.rutas(), resumen: modo === 'editar' ? ts.obtener(t.id) : null,
+});
+
+router.get('/tours', (req, res) => {
+  const fecha = esFecha(req.query.fecha) ? req.query.fecha : hoyISO();
+  const ruta = String(req.query.ruta || '');
+  const tours = ts.listarPorFecha(fecha, ruta);
+  res.render('tours/index', { fecha, ruta, tours, rutas: ts.rutas(), kpis: ts.kpis(tours), proximo: ts.proximo(tours) });
+});
+
+router.get('/tours/exportar', async (req, res, next) => {
+  try {
+    const fecha = esFecha(req.query.fecha) ? req.query.fecha : hoyISO();
+    await require('../services/excel.service').exportarAsistencia(res, fecha, String(req.query.ruta || ''));
+  } catch (e) { next(e); }
+});
+
+router.get('/tours/nuevo', (req, res) => res.render('tours/formulario', formulario('crear', { fecha: hoyISO() }, null)));
+
+router.post('/tours', (req, res) => {
+  try {
+    const id = ts.crear(req.body);
+    res.redirect('/tours?fecha=' + ts.obtener(id).fecha);
+  } catch (e) {
+    if (!e.publico) throw e;
+    res.status(400).render('tours/formulario', formulario('crear', req.body, e.publico));
+  }
+});
+
+router.get('/tours/:id/editar', (req, res) => {
+  res.render('tours/formulario', formulario('editar', ts.obtenerOError(Number(req.params.id)), null));
+});
+
+router.post('/tours/:id', (req, res) => {
+  const id = Number(req.params.id);
+  try {
+    ts.actualizar(id, req.body);
+    res.redirect('/tours?fecha=' + ts.obtener(id).fecha);
+  } catch (e) {
+    if (!e.publico) throw e;
+    res.status(400).render('tours/formulario', formulario('editar', { ...ts.obtenerOError(id), ...req.body, id }, e.publico));
+  }
+});
+
+const accion = (nombre) => (req, res) => {
+  const id = Number(req.params.id);
+  const t = ts.obtenerOError(id);
+  ts[nombre](id);
+  res.redirect('/tours?fecha=' + t.fecha);
+};
+router.post('/tours/:id/cancelar', accion('cancelar'));
+router.post('/tours/:id/reactivar', accion('reactivar'));
+router.post('/tours/:id/realizado', accion('marcarRealizado'));
+router.post('/tours/:id/eliminar', accion('eliminar'));
+
 module.exports = router;

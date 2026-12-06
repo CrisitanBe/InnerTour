@@ -11,7 +11,7 @@
 <body>
 <header class='barra'>
     <a class='logo' href='/tours'>InnerTour</a>
-    <% if (typeof sinMenu === 'undefined' || !sinMenu) { %>
+    <% if (sesion && !(typeof sinMenu !== 'undefined' && sinMenu)) { %>
         <%- include('navegacion') %>
         <form class='salir' method='post' action='/logout'><button 
 class='btn'>Salir</button></form>

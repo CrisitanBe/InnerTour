@@ -1,0 +1,67 @@
+<%- include('../partials/cabecera', { titulo: 'Tours', activo: '/tours' }) %>
+<div class='encabezado'>
+  <div>
+    <h1>Gestión de tours</h1>
+    <p class='sub'>Administra los tours, consulta sus cupos y controla la asistencia.</p>
+  </div>
+  <a class='btn btn--primario' href='/tours/nuevo'>Crear tour</a>
+</div>
+
+<% if (!nubeActiva) { %>
+  <div class='aviso' role='status'>Los datos pueden borrarse si el servicio se reinicia. <a href='/respaldo'>Descarga un respaldo</a> al terminar el día.</div>
+<% } %>
+
+<section class='kpis'>
+  <div class='tarjeta kpi'><span>Tours del día</span><strong><%= kpis.total %></strong><small><%= fmt.fechaLarga(fecha) %></small></div>
+  <div class='tarjeta kpi'><span>Confirmados</span><strong><%= kpis.confirmados %> de <%= kpis.cupos %></strong></div>
+  <div class='tarjeta kpi'><span>Por confirmar</span><strong><%= kpis.porConfirmar %></strong>
+    <% if (kpis.primeroPorConfirmar) { %><small><a href='/bus?fecha=<%= fecha %>&tour=<%= kpis.primeroPorConfirmar %>'>Ver tour</a></small><% } %>
+  </div>
+</section>
+
+<section class='tarjeta'>
+  <form class='filtros' method='get' action='/tours'>
+    <label>Fecha <input type='date' name='fecha' value='<%= fecha %>' data-autosubmit></label>
+    <label>Ruta
+      <select name='ruta' data-autosubmit>
+        <option value=''>Todas las rutas</option>
+        <% rutas.forEach(function (r) { %><option <%= r === ruta ? 'selected' : '' %>><%= r %></option><% }) %>
+      </select>
+    </label>
+    <a class='btn' href='/tours/exportar?fecha=<%= fecha %>&ruta=<%= encodeURIComponent(ruta) %>'>Exportar a Excel</a>
+  </form>
+
+  <% if (!tours.length) { %>
+    <p>No hay tours para esta fecha.</p>
+  <% } else { %>
+    <div class='tabla-scroll'>
+      <table class='tabla tabla--tarjetas'>
+        <thead><tr><th>Tour y ruta</th><th>Hora</th><th>Confirmados</th><th>Cupos disponibles</th><th>Estado</th><th>Asistencia</th><th></th></tr></thead>
+        <tbody>
+        <% tours.forEach(function (t) { %>
+          <tr>
+            <td data-et='Tour'><strong><%= t.nombre %></strong><br><small><%= t.ruta %></small></td>
+            <td data-et='Hora'><%= fmt.horaRango(t.hora_inicio, t.hora_fin) %></td>
+            <td data-et='Confirmados'><%= t.confirmados %> / <%= t.cupos_totales %></td>
+            <td data-et='Cupos disponibles'><%= t.cupos_disponibles %></td>
+            <td data-et='Estado'><%- include('../partials/estado-badge', { estado: t.estado }) %></td>
+            <td data-et='Asistencia'><%= t.asistieron %> / <%= t.confirmados %></td>
+            <td><a class='btn' href='/tours/<%= t.id %>/editar'>Editar tour</a></td>
+          </tr>
+        <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <p class='sub'>Mostrando 1–<%= tours.length %> de <%= tours.length %> tours</p>
+  <% } %>
+</section>
+
+<% if (proximo) { %>
+<section class='tarjeta'>
+  <h2>Control de asistencia</h2>
+  <p><strong><%= proximo.nombre %></strong> · <%= proximo.hora_inicio %></p>
+  <p class='grande'><%= proximo.asistieron %> de <%= proximo.confirmados %> asistieron</p>
+  <a class='btn btn--primario' href='/tours/<%= proximo.id %>/asistencia'><%= proximo.embarque_iniciado_en ? 'Marcar asistencia' : 'Iniciar embarque' %></a>
+</section>
+<% } %>
+<%- include('../partials/pie') %>
