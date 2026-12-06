@@ -1,0 +1,31 @@
+<%- include('partials/cabecera', { titulo: 'Respaldo', activo: '' }) %>
+<h1>Respaldo</h1>
+<p class='sub'>Copia de seguridad de todos los tours y personas.</p>
+<% if (mensaje) { %><div class='aviso' role='status'><%= mensaje %></div><% } %>
+
+<section class='tarjeta'>
+  <h2>Respaldo en la nube</h2>
+  <% if (!nube.activa) { %>
+    <p>Desactivado. Para respaldar automáticamente, define GITHUB_TOKEN y GITHUB_REPO (guía, sección 4.3).</p>
+  <% } else { %>
+    <p>Último respaldo en la nube: <strong><%= nube.ok === null ? 'aún no hay' : (nube.ok ? 'correcto' : 'falló') %></strong><% if (nube.cuando) { %> · <%= nube.cuando.toLocaleString('es-CL', { timeZone: 'America/Santiago' }) %><% } %></p>
+    <% if (nube.error) { %><p class='sub'>Detalle: <%= nube.error %></p><% } %>
+    <form method='post' action='/respaldo/nube'><button class='btn'>Respaldar ahora</button></form>
+  <% } %>
+</section>
+
+<section class='tarjeta'>
+  <h2>Descargar respaldo</h2>
+  <p>Guarda el archivo en tu PC al terminar el día.</p>
+  <a class='btn btn--primario' href='/respaldo/descargar'>Descargar respaldo</a>
+</section>
+
+<section class='tarjeta'>
+  <h2>Restaurar respaldo</h2>
+  <p>Reemplaza todos los datos actuales por los del archivo elegido.</p>
+  <form method='post' action='/respaldo/restaurar' enctype='multipart/form-data' data-confirmar='¿Restaurar este respaldo? Se reemplazarán todos los datos actuales.'>
+    <label>Archivo de respaldo (.db) <input type='file' name='archivo' accept='.db' required></label>
+    <button class='btn btn--peligro'>Restaurar respaldo</button>
+  </form>
+</section>
+<%- include('partials/pie') %>

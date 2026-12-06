@@ -1,0 +1,38 @@
+<%- include('../../partials/cabecera', { titulo: 'Asistencia', activo: '/tours' }) %>
+<h1>Asistencia</h1>
+<p class='sub'><%= tour.nombre %> · <%= fmt.horaRango(tour.hora_inicio, tour.hora_fin) %> · <%= tour.bus_nombre %></p>
+
+<% if (!tour.embarque_iniciado_en) { %>
+  <section class='tarjeta'>
+    <p>El registro se habilita al iniciar el embarque.</p>
+    <p class='grande'>0 de <%= tour.confirmados %> asistieron</p>
+    <% if (tour.estado === 'realizado' || tour.estado === 'cancelado') { %>
+      <p>Este tour está <%= tour.estado === 'realizado' ? 'Realizado' : 'Cancelado' %> y no se puede modificar.</p>
+    <% } else { %>
+      <form method='post' action='/tours/<%= tour.id %>/embarque/iniciar'>
+        <button class='btn btn--primario presente'>Iniciar embarque</button>
+      </form>
+    <% } %>
+  </section>
+<% } else { %>
+  <section class='tarjeta'>
+    <p class='grande'><%= tour.asistieron %> de <%= tour.confirmados %> asistieron</p>
+    <form class='filtros' method='get' action='/tours/<%= tour.id %>/asistencia'>
+      <input name='q' value='<%= q %>' placeholder='Buscar nombre'>
+      <button class='btn'>Buscar</button>
+    </form>
+  </section>
+  <% personas.forEach(function (p) { %>
+    <div class='tarjeta persona-fila'>
+      <div><strong><%= p.nombre %></strong><br><small>Asiento <%= p.asiento || 'sin asignar' %></small></div>
+      <form method='post' action='/tours/<%= tour.id %>/asistencia/<%= p.id %>'>
+        <input type='hidden' name='q' value='<%= q %>'>
+        <input type='hidden' name='asistio' value='<%= p.asistio ? '0' : '1' %>'>
+        <button class='btn presente <%= p.asistio ? 'btn--primario' : '' %>'><%= p.asistio ? '✓ Presente' : 'Marcar presente' %></button>
+      </form>
+    </div>
+  <% }) %>
+  <% if (!personas.length) { %><p>No hay confirmados con ese nombre.</p><% } %>
+<% } %>
+<p><a class='btn' href='/tours?fecha=<%= tour.fecha %>'>Volver a Tours</a></p>
+<%- include('../../partials/pie') %>

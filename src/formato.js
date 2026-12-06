@@ -14,4 +14,11 @@ const hoyISO = () => new Intl.DateTimeFormat('en-CA', { timeZone:
 const esFecha = (s) => /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(String(s)) && 
 !Number.isNaN(Date.parse(s));
 
-module.exports = { fechaCorta, fechaLarga, horaRango, hoyISO, esFecha };
+const horaLocal = (utc) => new Intl.DateTimeFormat('es-CL', {
+    timeZone: 'America/Santiago',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+}).format(new Date(String(utc).replace(' ', 'T') + 'Z'));
+
+module.exports = { fechaCorta, fechaLarga, horaRango, hoyISO, esFecha, horaLocal };

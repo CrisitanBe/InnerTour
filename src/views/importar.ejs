@@ -1,0 +1,113 @@
+<%- include('partials/cabecera', { titulo: 'Importar Excel', activo: '/importar' }) %>
+<h1>Configurar tour desde Excel</h1>
+<p class='sub'>Carga el listado de personas, revisa los cupos y valida cada confirmación antes de crear el tour.</p>
+<p class='sub'><%= paso === 1 ? '1 Subir archivo' : '1 Archivo validado' %> · <strong><%= paso === 2 ? '2 Revisar personas y cupos' : '2 Revisar personas y cupos' %></strong> · 3 Crear tour</p>
+
+<% if (paso === 1) { %>
+  <% if (error) { %><div class='aviso aviso--error' role='alert'><%= error %></div><% } %>
+  <% if (errores.length) { %>
+    <div class='aviso aviso--error' role='alert'>El archivo tiene datos por corregir:
+      <ul><% errores.forEach(function (e) { %><li><%= e %></li><% }) %></ul>
+    </div>
+  <% } %>
+  <section class='tarjeta'>
+    <h2>Archivo de personas</h2>
+    <p><a href='/importar/plantilla.xlsx'>Descargar plantilla Excel</a></p>
+    <form method='post' action='/importar/validar' enctype='multipart/form-data'>
+      <label>Archivo .xlsx (un registro por persona, máx. 10 MB)
+        <input type='file' name='archivo' accept='.xlsx' required>
+      </label>
+      <button class='btn btn--primario'>Subir Excel</button>
+    </form>
+    <p class='sub'>Columnas: Nombre · Correo · Teléfono · Confirmado. «Sí» = confirmado; «No» o vacío = sin confirmar. Los datos se usan solo para organizar este tour. Más información en <a href='/privacidad'>Privacidad</a>.</p>
+  </section>
+<% } else { %>
+<%
+  const base = '/importar?id=' + id;
+  const enlace = (extra) => base + '&filtro=' + filtro + '&q=' + encodeURIComponent(q) + extra;
+%>
+  <% if (error) { %><div class='aviso aviso--error' role='alert'><%= error %></div><% } %>
+  <section class='tarjeta'>
+    <h2>Archivo de personas</h2>
+    <p><strong><%= i.nombreArchivo %></strong> · <%= resumen.total %> personas válidas · Sin duplicados · Hoja: Personas</p>
+    <a class='btn' href='/importar'>Reemplazar</a>
+  </section>
+  <section class='tarjeta'>
+    <h2>Configuración detectada</h2>
+    <form class='formulario' method='post' action='/importar/<%= id %>/config' data-autoguardar>
+      <label>Nombre del tour <input name='nombre' value='<%= i.config.nombre %>' maxlength='80'></label>
+      <label>Ruta <input name='ruta' list='rutas' value='<%= i.config.ruta %>' maxlength='60'>
+        <datalist id='rutas'><% rutas.forEach(function (r) { %><option value='<%= r %>'><% }) %></datalist>
+      </label>
+      <label>Fecha <input type='date' name='fecha' value='<%= i.config.fecha %>'></label>
+      <div class='fila2'>
+        <label>Hora de inicio <input type='time' name='hora_inicio' value='<%= i.config.hora_inicio %>'></label>
+        <label>Hora de término <input type='time' name='hora_fin' value='<%= i.config.hora_fin %>'></label>
+      </div>
+      <label>Bus
+        <select name='bus_id'>
+          <% buses.forEach(function (b) { %><option value='<%= b.id %>' <%= String(b.id) === String(i.config.bus_id) ? 'selected' : '' %>><%= b.nombre %> · <%= b.capacidad %> asientos</option><% }) %>
+        </select>
+      </label>
+      <div class='fila2'>
+        <label>Cupos totales <input type='number' name='cupos_totales' min='1' max='60' value='<%= i.config.cupos_totales %>'></label>
+        <label>Mínimo requerido <input type='number' name='minimo_requerido' min='1' max='60' value='<%= i.config.minimo_requerido %>'></label>
+      </div>
+    </form>
+    <%- include('partials/minimo-bar', { confirmados: resumen.confirmados, minimo: resumen.minimo, faltan: resumen.faltan }) %>
+    <p class='sub'>Cupos disponibles: <%= resumen.disponibles %></p>
+  </section>
+  <section class='tarjeta'>
+    <h2>Personas del Excel</h2>
+    <form class='filtros' method='get' action='/importar'>
+      <input type='hidden' name='id' value='<%= id %>'>
+      <input type='hidden' name='filtro' value='<%= filtro %>'>
+      <input name='q' value='<%= q %>' placeholder='Buscar nombre o correo'>
+      <button class='btn'>Buscar</button>
+    </form>
+    <div class='chips'>
+      <a class='chip-filtro <%= filtro === 'todos' ? 'activo' : '' %>' href='<%= base %>'>Todas · <%= resumen.total %></a>
+      <a class='chip-filtro <%= filtro === 'confirmados' ? 'activo' : '' %>' href='<%= base %>&filtro=confirmados'>Confirmados · <%= resumen.confirmados %></a>
+      <a class='chip-filtro <%= filtro === 'sin_confirmar' ? 'activo' : '' %>' href='<%= base %>&filtro=sin_confirmar'>Sin confirmar · <%= resumen.sinConfirmar %></a>
+    </div>
+    <% if (!total) { %>
+      <p>No hay personas con estos filtros.</p>
+    <% } else { %>
+      <table class='tabla tabla--tarjetas'>
+        <thead><tr><th>Persona</th><th>Correo</th><th>Confirmación</th><th>Revisión</th></tr></thead>
+        <tbody>
+        <% filas.forEach(function (p) { %>
+          <tr>
+            <td data-et='Persona'><strong><%= p.nombre %></strong></td>
+            <td data-et='Correo'><%= p.correo %></td>
+            <td data-et='Confirmación'><% if (p.confirmado) { %><span class='badge badge--programado'>✓ Confirmado</span><% } else { %><span class='badge badge--por_confirmar'>⏳ Sin confirmar</span><% } %></td>
+            <td>
+              <form method='post' action='/importar/<%= id %>/persona/<%= p.fila %>/alternar'>
+                <input type='hidden' name='filtro' value='<%= filtro %>'>
+                <input type='hidden' name='q' value='<%= q %>'>
+                <input type='hidden' name='pagina' value='<%= pagina %>'>
+                <button class='btn'><%= p.confirmado ? 'Marcar como sin confirmar' : 'Marcar como confirmado' %></button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+        </tbody>
+      </table>
+      <div class='paginacion'>
+        <span class='sub'>Mostrando <%= desde %>–<%= hasta %> de <%= total %> personas</span>
+        <span>
+          <% if (pagina > 1) { %><a class='btn' href='<%= enlace('&pagina=' + (pagina - 1)) %>'>Anterior</a><% } %>
+          <% if (pagina < paginas) { %><a class='btn' href='<%= enlace('&pagina=' + (pagina + 1)) %>'>Siguiente</a><% } %>
+        </span>
+      </div>
+    <% } %>
+  </section>
+  <div class='barra-fija'>
+    <div><strong>Se creará un tour con <%= resumen.total %> personas y <%= resumen.confirmados %> confirmados.</strong><br><small>Cupos totales: <%= resumen.cupos %> · Mínimo requerido: <%= resumen.minimo %></small></div>
+    <div class='acciones'>
+      <form method='post' action='/importar/<%= id %>/cancelar'><button class='btn'>Cancelar</button></form>
+      <form method='post' action='/importar/<%= id %>/crear'><button class='btn btn--primario'>Crear tour desde Excel</button></form>
+    </div>
+  </div>
+<% } %>
+<%- include('partials/pie') %>

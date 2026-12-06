@@ -39,6 +39,17 @@ app.use((req, res, next) => {                     // ¿hay sesión? Lo usan el m
 app.use(limitar);
 app.use(seguridad);
 
+app.use((req, res, next) => {
+  if (req.method === 'POST') {
+    res.on('finish', () => {
+      if (res.statusCode < 400) {
+        try { require('./services/nube.service').programarSubida(); } catch (e) {}
+      }
+    });
+  }
+  next();
+});
+
 // ---- Rutas públicas ----
 app.get('/privacidad', (req, res) => res.render('privacidad'));
 app.use(require('./routes/acceso.routes'));       // /login y /logout

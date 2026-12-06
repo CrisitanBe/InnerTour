@@ -1,0 +1,119 @@
+<%- include('partials/cabecera', { titulo: 'Personas', activo: '/personas' }) %>
+<h1>Personas y confirmaciones</h1>
+<% if (!tour) { %>
+  <section class='tarjeta'>
+    <p>Aún no hay tours. Crea uno o importa un Excel.</p>
+    <p class='acciones'><a class='btn btn--primario' href='/tours/nuevo'>Crear tour</a> <a class='btn' href='/importar'>Importar Excel</a></p>
+  </section>
+<% } else { %>
+<%
+  const base = '/personas?tour=' + tour.id;
+  const enlace = (extra) => base + '&filtro=' + filtro + '&q=' + encodeURIComponent(q) + extra;
+  const editable = tour.estado !== 'realizado' && tour.estado !== 'cancelado';
+%>
+<section class='tarjeta'>
+  <form class='filtros' method='get' action='/personas'>
+    <label>Tour
+      <select name='tour' data-autosubmit>
+        <% tours.forEach(function (t) { %><option value='<%= t.id %>' <%= t.id === tour.id ? 'selected' : '' %>><%= fmt.fechaCorta(t.fecha) %> · <%= t.nombre %></option><% }) %>
+      </select>
+    </label>
+    <a class='btn' href='/personas/exportar?tour=<%= tour.id %>'>Exportar a Excel</a>
+  </form>
+  <p class='sub'><%= fmt.fechaCorta(tour.fecha) %> · <%= fmt.horaRango(tour.hora_inicio, tour.hora_fin) %> · Ruta <%= tour.ruta %> · <%= tour.bus_nombre %> · <%- include('partials/estado-badge', { estado: tour.estado }) %></p>
+  <div class='fila2'>
+    <div class='tarjeta kpi'><span>Inscritos</span><strong><%= tour.inscritos %></strong></div>
+    <div class='tarjeta kpi'><span>Cupos disponibles</span><strong><%= tour.cupos_disponibles %> de <%= tour.cupos_totales %></strong></div>
+  </div>
+  <%- include('partials/minimo-bar', { confirmados: tour.confirmados, minimo: tour.minimo_requerido, faltan: tour.faltan }) %>
+</section>
+
+<div class='rejilla-personas'>
+  <section class='tarjeta'>
+    <h2>Personas del tour</h2>
+    <form class='filtros' method='get' action='/personas'>
+      <input type='hidden' name='tour' value='<%= tour.id %>'>
+      <input type='hidden' name='filtro' value='<%= filtro %>'>
+      <input name='q' value='<%= q %>' placeholder='Buscar nombre o correo'>
+      <button class='btn'>Buscar</button>
+    </form>
+    <div class='chips'>
+      <a class='chip-filtro <%= filtro === 'todos' ? 'activo' : '' %>' href='<%= base %>'>Todos · <%= tour.inscritos %></a>
+      <a class='chip-filtro <%= filtro === 'confirmados' ? 'activo' : '' %>' href='<%= base %>&filtro=confirmados'>Confirmados · <%= tour.confirmados %></a>
+      <a class='chip-filtro <%= filtro === 'sin_confirmar' ? 'activo' : '' %>' href='<%= base %>&filtro=sin_confirmar'>Sin confirmar · <%= tour.sin_confirmar %></a>
+    </div>
+    <% if (!lista.total) { %>
+      <p>No hay personas con estos filtros.</p>
+    <% } else { %>
+    <table class='tabla tabla--tarjetas'>
+      <thead><tr><th>Persona</th><th>Correo</th><th>Confirmación</th></tr></thead>
+      <tbody>
+      <% lista.filas.forEach(function (p) { %>
+        <tr class='<%= persona && persona.id === p.id ? 'activa' : '' %>'>
+          <td data-et='Persona'><a href='<%= enlace('&pagina=' + lista.actual + '&persona=' + p.id + '#panel') %>'><strong><%= p.nombre %></strong></a></td>
+          <td data-et='Correo'><%= p.correo %></td>
+          <td data-et='Confirmación'><% if (p.confirmado) { %><span class='badge badge--programado'>✓ Confirmado</span><% } else { %><span class='badge badge--por_confirmar'>⏳ Sin confirmar</span><% } %></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+    <div class='paginacion'>
+      <span class='sub'>Mostrando <%= lista.desde %>–<%= lista.hasta %> de <%= lista.total %> personas</span>
+      <span>
+        <% if (lista.actual > 1) { %><a class='btn' href='<%= enlace('&pagina=' + (lista.actual - 1)) %>'>Anterior</a><% } %>
+        <% if (lista.actual < lista.paginas) { %><a class='btn' href='<%= enlace('&pagina=' + (lista.actual + 1)) %>'>Siguiente</a><% } %>
+      </span>
+    </div>
+    <% } %>
+  </section>
+
+  <aside class='tarjeta' id='panel'>
+    <h2>Detalle de la persona</h2>
+    <% if (!persona) { %>
+      <p>Toca una persona de la lista para revisar sus datos.</p>
+    <% } else { %>
+      <p><strong><%= persona.nombre %></strong><br>
+        <% if (persona.confirmado) { %><span class='badge badge--programado'>✓ Confirmado</span><% } else { %><span class='badge badge--por_confirmar'>⏳ Sin confirmar</span><% } %>
+      </p>
+      <p><%= persona.correo %><br><%= persona.telefono || 'Sin teléfono' %><% if (persona.asiento) { %><br>Asiento <%= persona.asiento %><% } %></p>
+      <% if (editable) { %>
+        <% if (!persona.confirmado && tour.cupos_disponibles > 0) { %>
+          <p class='sub'>Al confirmar: <%= tour.confirmados + 1 %> confirmados y <%= tour.cupos_disponibles - 1 %> cupos disponibles.</p>
+          <form method='post' action='/personas/<%= tour.id %>/<%= persona.id %>/confirmar'><button class='btn btn--primario'>Marcar como confirmado</button></form>
+        <% } else if (!persona.confirmado) { %>
+          <p><strong>No quedan cupos disponibles.</strong></p>
+        <% } else { %>
+          <form method='post' action='/personas/<%= tour.id %>/<%= persona.id %>/desconfirmar' data-confirmar='¿Marcar a esta persona como sin confirmar?'><button class='btn'>Marcar como sin confirmar</button></form>
+        <% } %>
+        <details>
+          <summary>Editar datos</summary>
+          <form method='post' action='/personas/<%= tour.id %>/<%= persona.id %>/datos'>
+            <label>Nombre <input name='nombre' value='<%= persona.nombre %>' required maxlength='100'></label>
+            <label>Correo <input type='email' name='correo' value='<%= persona.correo %>' required></label>
+            <label>Teléfono <input name='telefono' value='<%= persona.telefono || '' %>' maxlength='20'></label>
+            <button class='btn btn--primario'>Guardar cambios</button>
+          </form>
+        </details>
+      <% } %>
+      <% if (editable) { %>
+        <form method='post' action='/personas/<%= tour.id %>/<%= persona.id %>/eliminar' data-confirmar='¿Eliminar a esta persona del sistema? Se borrarán sus datos de todos los tours.'>
+          <button class='btn btn--peligro'>Eliminar persona</button>
+        </form>
+      <% } %>
+    <% } %>
+    <% if (editable) { %>
+      <details>
+        <summary>Agregar persona</summary>
+        <form method='post' action='/personas/<%= tour.id %>/nueva'>
+          <label>Nombre <input name='nombre' required maxlength='100'></label>
+          <label>Correo <input type='email' name='correo' required></label>
+          <label>Teléfono <input name='telefono' maxlength='20'></label>
+          <p class='sub'>Los datos se usan solo para organizar este tour. Más información en <a href='/privacidad'>Privacidad</a>.</p>
+          <button class='btn btn--primario'>Agregar persona</button>
+        </form>
+      </details>
+    <% } %>
+  </aside>
+</div>
+<% } %>
+<%- include('partials/pie') %>

@@ -1,5 +1,6 @@
 const router = require('express').Router();
 const ts = require('../services/tours.service');
+const rs = require('../services/reservas.service');
 const { hoyISO, esFecha } = require('../formato');
 const { ErrorNegocio } = require('../middleware/errores');
 
@@ -63,5 +64,23 @@ router.post('/tours/:id/cancelar', accion('cancelar'));
 router.post('/tours/:id/reactivar', accion('reactivar'));
 router.post('/tours/:id/realizado', accion('marcarRealizado'));
 router.post('/tours/:id/eliminar', accion('eliminar'));
+
+router.get('/tours/:id/asistencia', (req, res) => {
+  const tour = ts.obtenerOError(Number(req.params.id));
+  const q = String(req.query.q || '').slice(0, 60);
+  res.render('tours/asistencia', { tour, q, personas: rs.listarEmbarque(tour.id, q) });
+});
+
+router.post('/tours/:id/embarque/iniciar', (req, res) => {
+  const id = Number(req.params.id);
+  ts.iniciarEmbarque(id);
+  res.redirect(`/tours/${id}/asistencia`);
+});
+
+router.post('/tours/:id/asistencia/:reservaId', (req, res) => {
+  const id = Number(req.params.id);
+  rs.marcarAsistencia(rs.entero(req.params.reservaId), id, req.body.asistio === '1');
+  res.redirect(`/tours/${id}/asistencia?q=${encodeURIComponent(String(req.body.q || ''))}`);
+});
 
 module.exports = router;

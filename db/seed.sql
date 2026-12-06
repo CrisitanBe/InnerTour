@@ -39,22 +39,31 @@ INSERT INTO pasajeros (nombre, correo, telefono) VALUES
  ('Daniela Barraza','daniela.barraza@example.com','+56 9 5555 0124');
 
 -- Reservas del tour 1: (correo, confirmado, número de asiento)
-;WITH v(correo, conf, asiento) AS (
-  SELECT correo, conf, asiento
-  FROM (VALUES
-    ('ana.martinez@example.com', 1, 2), ('camila.rojas@example.com', 0, NULL),
-    ('diego.soto@example.com', 1, 3), ('valentina.perez@example.com', 0, NULL),
-    ('javier.morales@example.com', 1, 7), ('sofia.gonzalez@example.com', 0, NULL),
-    ('matias.fuentes@example.com', 1, 8), ('fernanda.castro@example.com', 0, NULL),
-    ('benjamin.silva@example.com', 1, 10), ('javiera.nunez@example.com', 0, NULL),
-    ('tomas.araya@example.com', 1, 15), ('constanza.vega@example.com', 0, NULL),
-    ('lucas.herrera@example.com', 1, 18), ('isidora.rivera@example.com', 0, NULL),
-    ('vicente.poblete@example.com', 1, 22), ('antonia.cortes@example.com', 0, NULL),
-    ('martin.tapia@example.com', 1, 23), ('catalina.reyes@example.com', 0, NULL),
-    ('joaquin.mella@example.com', 1, 27), ('florencia.ibanez@example.com', 0, NULL),
-    ('felipe.carrasco@example.com', 1, 30), ('paulina.godoy@example.com', 0, NULL),
-    ('nicolas.pizarro@example.com', 1, 31), ('daniela.barraza@example.com', 0, NULL)
-  ) AS t(correo, conf, asiento)
+WITH v(correo, conf, asiento) AS (
+  SELECT 'ana.martinez@example.com', 1, 2 UNION ALL
+  SELECT 'camila.rojas@example.com', 0, NULL UNION ALL
+  SELECT 'diego.soto@example.com', 1, 3 UNION ALL
+  SELECT 'valentina.perez@example.com', 0, NULL UNION ALL
+  SELECT 'javier.morales@example.com', 1, 7 UNION ALL
+  SELECT 'sofia.gonzalez@example.com', 0, NULL UNION ALL
+  SELECT 'matias.fuentes@example.com', 1, 8 UNION ALL
+  SELECT 'fernanda.castro@example.com', 0, NULL UNION ALL
+  SELECT 'benjamin.silva@example.com', 1, 10 UNION ALL
+  SELECT 'javiera.nunez@example.com', 0, NULL UNION ALL
+  SELECT 'tomas.araya@example.com', 1, 15 UNION ALL
+  SELECT 'constanza.vega@example.com', 0, NULL UNION ALL
+  SELECT 'lucas.herrera@example.com', 1, 18 UNION ALL
+  SELECT 'isidora.rivera@example.com', 0, NULL UNION ALL
+  SELECT 'vicente.poblete@example.com', 1, 22 UNION ALL
+  SELECT 'antonia.cortes@example.com', 0, NULL UNION ALL
+  SELECT 'martin.tapia@example.com', 1, 23 UNION ALL
+  SELECT 'catalina.reyes@example.com', 0, NULL UNION ALL
+  SELECT 'joaquin.mella@example.com', 1, 27 UNION ALL
+  SELECT 'florencia.ibanez@example.com', 0, NULL UNION ALL
+  SELECT 'felipe.carrasco@example.com', 1, 30 UNION ALL
+  SELECT 'paulina.godoy@example.com', 0, NULL UNION ALL
+  SELECT 'nicolas.pizarro@example.com', 1, 31 UNION ALL
+  SELECT 'daniela.barraza@example.com', 0, NULL
 )
 INSERT INTO reservas (tour_id, pasajero_id, asiento_id, confirmado)
 SELECT 1, p.id,
@@ -71,24 +80,25 @@ JOIN pasajeros p ON p.correo = v.correo;
   WHERE i < 60
 )
 INSERT INTO pasajeros (nombre, correo, telefono)
-SELECT 'Persona Demo ' + RIGHT('00' + CAST(i AS VARCHAR(2)), 2),
-       'demo' + RIGHT('00' + CAST(i AS VARCHAR(2)), 2) + '@example.com',
-       '+56 9 5000 ' + RIGHT('0000' + CAST(i AS VARCHAR(4)), 4)
+SELECT 'Persona Demo ' || printf('%02d', i),
+       'demo' || printf('%02d', i) || '@example.com',
+       '+56 9 5000 ' || printf('%04d', i)
 FROM n;
 
-;WITH cfg(tour, bus, desde, hasta) AS (
-  SELECT tour, bus, desde, hasta
-  FROM (VALUES (2, 2, 1, 24), (3, 1, 25, 40), (4, 2, 41, 60)) AS t(tour, bus, desde, hasta)
+WITH cfg(tour, bus, desde, hasta) AS (
+  SELECT 2, 2, 1, 24 UNION ALL
+  SELECT 3, 1, 25, 40 UNION ALL
+  SELECT 4, 2, 41, 60
 )
 INSERT INTO reservas (tour_id, pasajero_id, asiento_id, confirmado)
 SELECT cfg.tour, p.id,
        (SELECT a.id FROM asientos a
          WHERE a.bus_id = cfg.bus
-           AND a.numero = CAST(SUBSTRING(p.correo, 5, 2) AS INT) - cfg.desde + 1),
+           AND a.numero = CAST(substr(p.correo, 5, 2) AS INTEGER) - cfg.desde + 1),
        1
 FROM cfg JOIN pasajeros p
   ON p.correo LIKE 'demo%'
- AND CAST(SUBSTRING(p.correo, 5, 2) AS INT) BETWEEN cfg.desde AND cfg.hasta;
+ AND CAST(substr(p.correo, 5, 2) AS INTEGER) BETWEEN cfg.desde AND cfg.hasta;
 
 INSERT INTO notificaciones (categoria, tipo, titulo, mensaje, tour_id, clave_unica, leida, creada_en) VALUES
  ('operacion','minimo_pendiente','Mínimo pendiente','Historias de Baquedano: 12 de 20 confirmados. Faltan 8 para realizar el tour.',1,'minimo_pendiente:1:2026-10-10',0,'2026-10-10 08:45:00'),

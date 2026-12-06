@@ -122,8 +122,7 @@ function validarPersona(d) {
 }
 
 function actualizarDatos(reservaId, d, tourId) {
-  const r = q.reserva.get(entero(reservaId));
-  if (!r || r.tour_id !== Number(tourId)) throw new ErrorNegocio('No encontramos a esa persona.', 404);
+  const r = cargar(reservaId, tourId);
   const p = validarPersona(d);
   try {
     db.prepare('UPDATE pasajeros SET nombre = ?, correo = ?, telefono = ? WHERE id = ?').run(p.nombre, p.correo, p.telefono, r.pasajero_id);
@@ -135,8 +134,7 @@ function actualizarDatos(reservaId, d, tourId) {
 
 // Elimina a la persona del sistema (derecho de supresión): se borran sus reservas en todos los tours
 const eliminarPersona = db.transaction((reservaId, tourId) => {
-  const r = q.reserva.get(entero(reservaId));
-  if (!r || r.tour_id !== Number(tourId)) throw new ErrorNegocio('No encontramos a esa persona.', 404);
+  const r = cargar(reservaId, tourId);
   const tours = db.prepare('SELECT tour_id FROM reservas WHERE pasajero_id = ?').all(r.pasajero_id).map((x) => x.tour_id);
   db.prepare('DELETE FROM pasajeros WHERE id = ?').run(r.pasajero_id);
   tours.forEach((id) => { recalcularEstado(id); notif.evaluarMinimo(id); });

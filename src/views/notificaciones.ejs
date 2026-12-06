@@ -1,0 +1,48 @@
+<%- include('partials/cabecera', { titulo: 'Gestión y notificaciones', activo: '/notificaciones' }) %>
+<h1>Gestión y notificaciones</h1>
+<p class='sub'>Revisa los avisos del sistema y administra la seguridad de la cuenta.</p>
+
+<section class='tarjeta' id='seguridad'>
+  <h2>Seguridad de la cuenta</h2>
+  <p class='sub'>Usuario: admin · <%= claveCambiada ? 'Contraseña personalizada.' : 'Usas la contraseña predeterminada: cámbiala.' %></p>
+  <% if (claveOk) { %><div class='aviso' role='status'>Contraseña cambiada correctamente.</div><% } %>
+  <% if (errorClave) { %><div class='aviso aviso--error' role='alert'><%= errorClave %></div><% } %>
+  <form class='formulario' method='post' action='/notificaciones/clave'>
+    <label>Contraseña actual <input type='password' name='actual' autocomplete='current-password' required></label>
+    <label>Nueva contraseña (mínimo 8 caracteres) <input type='password' name='nueva' autocomplete='new-password' required minlength='8' maxlength='100'></label>
+    <label>Repetir nueva contraseña <input type='password' name='repetir' autocomplete='new-password' required minlength='8' maxlength='100'></label>
+    <button class='btn btn--primario'>Cambiar contraseña</button>
+  </form>
+</section>
+
+<div class='encabezado'>
+  <div><h2>Centro de notificaciones</h2><p class='sub'><%= conteos.sin_leer %> sin leer</p></div>
+  <% if (conteos.sin_leer > 0) { %>
+    <form method='post' action='/notificaciones/leer-todas'>
+      <input type='hidden' name='categoria' value='<%= categoria %>'>
+      <button class='btn'>Marcar todas como leídas</button>
+    </form>
+  <% } %>
+</div>
+<div class='chips'>
+  <a class='chip-filtro <%= categoria === '' ? 'activo' : '' %>' href='/notificaciones'>Todas · <%= conteos.todas %></a>
+  <a class='chip-filtro <%= categoria === 'operacion' ? 'activo' : '' %>' href='/notificaciones?categoria=operacion'>Operación · <%= conteos.operacion %></a>
+  <a class='chip-filtro <%= categoria === 'sistema' ? 'activo' : '' %>' href='/notificaciones?categoria=sistema'>Sistema · <%= conteos.sistema %></a>
+</div>
+<% lista.forEach(function (n) { %>
+  <article class='tarjeta notif <%= n.leida ? '' : 'notif--nueva' %> <%= n.tipo === 'minimo_pendiente' ? 'notif--minimo' : '' %>'>
+    <h2><%= n.titulo %> · <%= fmt.horaLocal(n.creada_en) %></h2>
+    <p><%= n.mensaje %></p>
+    <p class='acciones'>
+      <% if (n.tour_id) { %><a class='btn' href='/bus?fecha=<%= n.tour_fecha %>&tour=<%= n.tour_id %>'>Ver tour</a><% } %>
+      <% if (!n.leida) { %>
+        <form method='post' action='/notificaciones/<%= n.id %>/leida'>
+          <input type='hidden' name='categoria' value='<%= categoria %>'>
+          <button class='btn'>Marcar como leída</button>
+        </form>
+      <% } %>
+    </p>
+  </article>
+<% }) %>
+<% if (!lista.length) { %><p>No hay notificaciones.</p><% } %>
+<%- include('partials/pie') %>

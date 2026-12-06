@@ -123,6 +123,8 @@ function marcarRealizado(id) {
 
 function eliminar(id) {
   const t = obtenerOError(id);
+  if (t.estado === 'realizado' || t.estado === 'cancelado')
+    throw new ErrorNegocio(`Este tour está ${ESTADOS[t.estado]} y no se puede modificar.`);
   if (t.confirmados > 0) throw new ErrorNegocio('Este tour tiene confirmados. Cancélalo en vez de eliminarlo.');
   db.prepare('DELETE FROM tours WHERE id = ?').run(id);
 }
