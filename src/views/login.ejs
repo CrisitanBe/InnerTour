@@ -1,0 +1,14 @@
+<%- include('partials/cabecera', { titulo: 'Iniciar sesión', activo: '', sinMenu: true }) %>
+<section class='tarjeta formulario'>
+  <h1>Iniciar sesión</h1>
+  <p class='sub'>Panel interno de InnerTour</p>
+  <% if (error) { %><div class='aviso aviso--error' role='alert'><%= error %></div><% } %>
+  <form method='post' action='/login'>
+    <input type='hidden' name='volver' value='<%= volver %>'>
+    <label>Usuario <input name='usuario' value='<%= usuario || 'admin' %>' autocomplete='username' required maxlength='40'></label>
+    <label>Contraseña <input type='password' name='clave' autocomplete='current-password' required autofocus></label>
+    <button class='btn btn--primario' type='submit'>Entrar</button>
+  </form>
+  <p class='sub'><a href='/privacidad'>Privacidad</a></p>
+</section>
+<%- include('partials/pie') %>
