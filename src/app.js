@@ -3,6 +3,7 @@ const path = require('path');
 const helmet = require('helmet');
 const config = require('./config');
 const db = require('./db');
+require('./arranque').crearTablas();
 const formato = require('./formato');
 const { limitar, seguridad } = require('./middleware/seguridad');
 const { exigirLogin } = require('./middleware/autenticacion');

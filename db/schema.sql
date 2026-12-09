@@ -22,15 +22,21 @@ CREATE TABLE tours (
   hora_inicio TEXT NOT NULL CHECK (hora_inicio GLOB '[0-2][0-9]:[0-5][0-9]'),
   hora_fin TEXT NOT NULL CHECK (hora_fin GLOB '[0-2][0-9]:[0-5][0-9]' AND hora_fin > hora_inicio),
   bus_id INTEGER NOT NULL REFERENCES buses(id) ON DELETE RESTRICT,
-  cupos_totales INTEGER NOT NULL CHECK (cupos_totales BETWEEN 1 AND 60),
+  cupos_totales INTEGER NOT NULL CHECK (cupos_totales >= 1),
   minimo_requerido INTEGER NOT NULL CHECK (minimo_requerido >= 1),
   estado TEXT NOT NULL DEFAULT 'por_confirmar'
     CHECK (estado IN ('por_confirmar','programado','realizado','cancelado')),
   embarque_iniciado_en TEXT,
-  CHECK (minimo_requerido <= cupos_totales),
-  UNIQUE (bus_id, fecha, hora_inicio)
+  CHECK (minimo_requerido <= cupos_totales)
 );
 CREATE INDEX idx_tours_fecha ON tours (fecha, ruta);
+
+CREATE TABLE tour_buses (
+  tour_id INTEGER NOT NULL REFERENCES tours(id) ON DELETE CASCADE,
+  bus_id INTEGER NOT NULL REFERENCES buses(id) ON DELETE RESTRICT,
+  PRIMARY KEY (tour_id, bus_id)
+);
+CREATE INDEX idx_tour_buses_bus ON tour_buses (bus_id, tour_id);
 
 CREATE TABLE pasajeros (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -95,28 +101,25 @@ CREATE TRIGGER trg_reservas_asiento_bus_ins BEFORE INSERT ON reservas
 WHEN NEW.asiento_id IS NOT NULL
 BEGIN
   SELECT RAISE(ABORT, 'ASIENTO_INVALIDO: el asiento no pertenece al bus del tour')
-  WHERE (SELECT bus_id FROM asientos WHERE id = NEW.asiento_id)
-        IS NOT (SELECT bus_id FROM tours WHERE id = NEW.tour_id);
+  WHERE NOT EXISTS (SELECT 1 FROM asientos a JOIN tour_buses tb ON tb.bus_id = a.bus_id
+                    WHERE a.id = NEW.asiento_id AND tb.tour_id = NEW.tour_id);
 END;
 
 CREATE TRIGGER trg_reservas_asiento_bus_upd BEFORE UPDATE OF asiento_id, tour_id ON reservas
 WHEN NEW.asiento_id IS NOT NULL
 BEGIN
   SELECT RAISE(ABORT, 'ASIENTO_INVALIDO: el asiento no pertenece al bus del tour')
-  WHERE (SELECT bus_id FROM asientos WHERE id = NEW.asiento_id)
-        IS NOT (SELECT bus_id FROM tours WHERE id = NEW.tour_id);
+  WHERE NOT EXISTS (SELECT 1 FROM asientos a JOIN tour_buses tb ON tb.bus_id = a.bus_id
+                    WHERE a.id = NEW.asiento_id AND tb.tour_id = NEW.tour_id);
 END;
 
-CREATE TRIGGER trg_tours_cupos_bus_ins BEFORE INSERT ON tours
+CREATE TRIGGER trg_tours_cupos_bus_upd BEFORE UPDATE OF cupos_totales ON tours
 BEGIN
   SELECT RAISE(ABORT, 'CUPOS_EXCEDEN_BUS: los cupos totales superan la capacidad del bus')
-  WHERE NEW.cupos_totales > (SELECT capacidad FROM buses WHERE id = NEW.bus_id);
-END;
-
-CREATE TRIGGER trg_tours_cupos_bus_upd BEFORE UPDATE OF bus_id, cupos_totales ON tours
-BEGIN
-  SELECT RAISE(ABORT, 'CUPOS_EXCEDEN_BUS: los cupos totales superan la capacidad del bus')
-  WHERE NEW.cupos_totales > (SELECT capacidad FROM buses WHERE id = NEW.bus_id);
+  WHERE NEW.cupos_totales > COALESCE(
+    (SELECT SUM(b.capacidad) FROM tour_buses tb JOIN buses b ON b.id = tb.bus_id WHERE tb.tour_id = NEW.id),
+    (SELECT capacidad FROM buses WHERE id = NEW.bus_id)
+  );
 END;
 
 CREATE TRIGGER trg_tours_cupos_vs_confirmados BEFORE UPDATE OF cupos_totales ON tours
@@ -129,8 +132,8 @@ CREATE TRIGGER trg_tours_bus_libre_ins BEFORE INSERT ON tours
 WHEN NEW.estado <> 'cancelado'
 BEGIN
   SELECT RAISE(ABORT, 'BUS_OCUPADO: el bus ya tiene otro tour en ese horario')
-  WHERE EXISTS (SELECT 1 FROM tours t
-                WHERE t.bus_id = NEW.bus_id AND t.fecha = NEW.fecha AND t.estado <> 'cancelado'
+  WHERE EXISTS (SELECT 1 FROM tour_buses tb JOIN tours t ON t.id = tb.tour_id
+                WHERE tb.bus_id = NEW.bus_id AND t.fecha = NEW.fecha AND t.estado <> 'cancelado'
                   AND t.hora_inicio < NEW.hora_fin AND NEW.hora_inicio < t.hora_fin);
 END;
 
@@ -138,16 +141,28 @@ CREATE TRIGGER trg_tours_bus_libre_upd BEFORE UPDATE OF bus_id, fecha, hora_inic
 WHEN NEW.estado <> 'cancelado'
 BEGIN
   SELECT RAISE(ABORT, 'BUS_OCUPADO: el bus ya tiene otro tour en ese horario')
-  WHERE EXISTS (SELECT 1 FROM tours t
-                WHERE t.id <> NEW.id AND t.bus_id = NEW.bus_id AND t.fecha = NEW.fecha AND t.estado <> 'cancelado'
-                  AND t.hora_inicio < NEW.hora_fin AND NEW.hora_inicio < t.hora_fin);
+  WHERE EXISTS (SELECT 1 FROM tour_buses asignado
+                JOIN tour_buses ocupado ON ocupado.bus_id = asignado.bus_id
+                JOIN tours otro ON otro.id = ocupado.tour_id
+                WHERE asignado.tour_id = NEW.id AND otro.id <> NEW.id AND otro.fecha = NEW.fecha
+                  AND otro.estado <> 'cancelado' AND otro.hora_inicio < NEW.hora_fin
+                  AND NEW.hora_inicio < otro.hora_fin);
 END;
 
--- Si se cambia el bus, los asientos asignados ya no sirven: se liberan (quedan confirmados sin asiento).
-CREATE TRIGGER trg_tours_cambio_bus AFTER UPDATE OF bus_id ON tours
-WHEN OLD.bus_id <> NEW.bus_id
+CREATE TRIGGER trg_tour_buses_bus_libre_ins BEFORE INSERT ON tour_buses
 BEGIN
-  UPDATE reservas SET asiento_id = NULL WHERE tour_id = NEW.id;
+  SELECT RAISE(ABORT, 'BUS_OCUPADO: el bus ya tiene otro tour en ese horario')
+  WHERE EXISTS (SELECT 1 FROM tours nuevo JOIN tours otro ON otro.fecha = nuevo.fecha
+                WHERE nuevo.id = NEW.tour_id AND nuevo.estado <> 'cancelado'
+                  AND otro.id <> nuevo.id AND otro.estado <> 'cancelado'
+                  AND otro.hora_inicio < nuevo.hora_fin AND nuevo.hora_inicio < otro.hora_fin
+                  AND EXISTS (SELECT 1 FROM tour_buses tb WHERE tb.tour_id = otro.id AND tb.bus_id = NEW.bus_id));
+END;
+
+CREATE TRIGGER trg_tour_buses_cambio_bus AFTER DELETE ON tour_buses
+BEGIN
+  UPDATE reservas SET asiento_id = NULL
+  WHERE tour_id = OLD.tour_id AND asiento_id IN (SELECT id FROM asientos WHERE bus_id = OLD.bus_id);
 END;
 
 -- ===== VISTA ÚNICA DE FÓRMULAS (sección 1.3) =====

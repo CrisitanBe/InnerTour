@@ -9,9 +9,25 @@ router.param('id', (req, res, next, valor) => {
   next();
 });
 
-const formulario = (modo, t, error) => ({
-  modo, t, error, buses: ts.buses(), rutas: ts.rutas(), resumen: modo === 'editar' ? ts.obtener(t.id) : null,
-});
+const formulario = (modo, t, error) => {
+  const disponibles = ts.buses();
+  const enviados = t.bus_ids === undefined ? null : (Array.isArray(t.bus_ids) ? t.bus_ids : [t.bus_ids]);
+  const seleccionados = enviados || (modo === 'editar'
+    ? ts.busesTour(t.id).map((b) => b.id)
+    : (disponibles.length ? [disponibles[0].id] : []));
+  const ids = seleccionados.map(Number);
+  const capacidad = disponibles.filter((b) => ids.includes(b.id))
+    .reduce((suma, b) => suma + b.capacidad, 0);
+  const valores = { ...t, bus_ids: seleccionados };
+  if (modo === 'crear') {
+    valores.cupos_totales = valores.cupos_totales || capacidad;
+    valores.minimo_requerido = valores.minimo_requerido || Math.min(20, capacidad || 1);
+  }
+  return {
+    modo, t: valores, error, buses: disponibles, capacidad,
+    rutas: ts.rutas(), resumen: modo === 'editar' ? ts.obtener(t.id) : null,
+  };
+};
 
 router.get('/tours', (req, res) => {
   const fecha = esFecha(req.query.fecha) ? req.query.fecha : hoyISO();
@@ -35,7 +51,9 @@ router.post('/tours', (req, res) => {
     res.redirect('/tours?fecha=' + ts.obtener(id).fecha);
   } catch (e) {
     if (!e.publico) throw e;
-    res.status(400).render('tours/formulario', formulario('crear', req.body, e.publico));
+    res.status(400).render('tours/formulario', formulario('crear', {
+      ...req.body, bus_ids: req.body.bus_ids === undefined ? [] : req.body.bus_ids,
+    }, e.publico));
   }
 });
 
@@ -50,7 +68,9 @@ router.post('/tours/:id', (req, res) => {
     res.redirect('/tours?fecha=' + ts.obtener(id).fecha);
   } catch (e) {
     if (!e.publico) throw e;
-    res.status(400).render('tours/formulario', formulario('editar', { ...ts.obtenerOError(id), ...req.body, id }, e.publico));
+    res.status(400).render('tours/formulario', formulario('editar', {
+      ...ts.obtenerOError(id), ...req.body, bus_ids: req.body.bus_ids === undefined ? [] : req.body.bus_ids, id,
+    }, e.publico));
   }
 });
 

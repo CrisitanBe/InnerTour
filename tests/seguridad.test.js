@@ -53,6 +53,34 @@ test('admin / 1111 entra y ve los tours del seed', async () => {
   assert.match(p.text, /Historias de Baquedano/);
 });
 
+test('crea buses personalizados y los muestra en un tour con varios buses', async () => {
+  for (const bus of [
+    { nombre: 'Bus web 10', capacidad: 10 },
+    { nombre: 'Bus web 12', capacidad: 12 },
+  ]) {
+    const r = await request(app).post('/bus/buses').set({ ...MISMO_ORIGEN, Cookie: sesion }).type('form').send(bus);
+    assert.strictEqual(r.status, 302);
+  }
+  const buses = db.prepare("SELECT id FROM buses WHERE nombre IN ('Bus web 10', 'Bus web 12') ORDER BY capacidad").all();
+  const formulario = await request(app).get('/tours/nuevo').set('Cookie', sesion);
+  assert.strictEqual(formulario.status, 200);
+  assert.match(formulario.text, /name='bus_ids'/);
+
+  const creado = await request(app).post('/tours').set({ ...MISMO_ORIGEN, Cookie: sesion }).type('form').send({
+    nombre: 'Tour web varios buses', ruta: 'Baquedano', fecha: '2099-01-01',
+    hora_inicio: '09:00', hora_fin: '11:00', bus_ids: buses.map((b) => b.id),
+    cupos_totales: 22, minimo_requerido: 10,
+  });
+  assert.strictEqual(creado.status, 302);
+  const tour = db.prepare("SELECT id FROM tours WHERE nombre = 'Tour web varios buses'").get();
+  assert.strictEqual(db.prepare('SELECT COUNT(*) AS n FROM tour_buses WHERE tour_id = ?').get(tour.id).n, 2);
+
+  const paginaBus = await request(app).get(`/bus?fecha=2099-01-01&tour=${tour.id}`).set('Cookie', sesion);
+  assert.strictEqual(paginaBus.status, 200);
+  assert.match(paginaBus.text, /Bus web 10/);
+  assert.match(paginaBus.text, /Bus web 12/);
+});
+
 test('con sesión, una dirección inexistente responde 404', async () => {
   const r = await request(app).get('/no-existe').set('Cookie', sesion);
   assert.strictEqual(r.status, 404);

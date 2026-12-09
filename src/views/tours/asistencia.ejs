@@ -1,4 +1,4 @@
-<%- include('../../partials/cabecera', { titulo: 'Asistencia', activo: '/tours' }) %>
+<%- include('../partials/cabecera', { titulo: 'Asistencia', activo: '/tours' }) %>
 <h1>Asistencia</h1>
 <p class='sub'><%= tour.nombre %> · <%= fmt.horaRango(tour.hora_inicio, tour.hora_fin) %> · <%= tour.bus_nombre %></p>
 
@@ -35,4 +35,4 @@
   <% if (!personas.length) { %><p>No hay confirmados con ese nombre.</p><% } %>
 <% } %>
 <p><a class='btn' href='/tours?fecha=<%= tour.fecha %>'>Volver a Tours</a></p>
-<%- include('../../partials/pie') %>
+<%- include('../partials/pie') %>

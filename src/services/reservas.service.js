@@ -17,8 +17,8 @@ const escaparLike = (t) => `%${String(t || '').trim().split('!').join('!!').spli
 const q = {
   reserva: db.prepare(`SELECT r.*, t.estado AS estado_tour, t.embarque_iniciado_en FROM reservas r
     JOIN tours t ON t.id = r.tour_id WHERE r.id = ?`),
-  asientoLibre: db.prepare(`SELECT a.id FROM asientos a JOIN tours t ON t.bus_id = a.bus_id
-    WHERE t.id = ? AND NOT EXISTS (SELECT 1 FROM reservas r WHERE r.tour_id = t.id AND r.asiento_id = a.id)
+  asientoLibre: db.prepare(`SELECT a.id FROM asientos a JOIN tour_buses tb ON tb.bus_id = a.bus_id
+    WHERE tb.tour_id = ? AND NOT EXISTS (SELECT 1 FROM reservas r WHERE r.tour_id = tb.tour_id AND r.asiento_id = a.id)
     ORDER BY a.numero LIMIT 1`),
   asientoOcupado: db.prepare('SELECT 1 FROM reservas WHERE tour_id = ? AND asiento_id = ?'),
   confirmar: db.prepare('UPDATE reservas SET confirmado = 1, asiento_id = ? WHERE id = ?'),

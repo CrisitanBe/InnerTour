@@ -1,6 +1,20 @@
 <%- include('partials/cabecera', { titulo: 'Bus y cupos', activo: '/bus' }) %>
 <h1>Bus y cupos</h1>
 <p class='sub'>Elige un tour y confirma personas directamente sobre el mapa del bus.</p>
+<section class='tarjeta'>
+  <h2>Crear bus</h2>
+  <% if (errorBus) { %><div class='aviso aviso--error' role='alert'><%= errorBus %></div><% } %>
+  <% if (busCreado) { %><div class='aviso' role='status'>Bus creado con sus asientos.</div><% } %>
+  <form class='filtros' method='post' action='/bus/buses'>
+    <label>Nombre del bus <input name='nombre' minlength='3' maxlength='40' required></label>
+    <label>Capacidad en asientos <input type='number' name='capacidad' min='1' max='60' required></label>
+    <button class='btn btn--primario' type='submit'>Crear bus</button>
+  </form>
+  <p class='sub'>Capacidad permitida: 1 a 60 asientos. Los buses existentes mantienen sus 32 asientos.</p>
+  <p><strong>Buses registrados:</strong>
+    <% busesDisponibles.forEach(function (b, i) { %><%= i ? ' · ' : '' %><%= b.nombre %> · <%= b.capacidad %> asientos<% }) %>
+  </p>
+</section>
 <form class='filtros' method='get' action='/bus'>
   <label>Fecha <input type='date' name='fecha' value='<%= fecha %>' data-autosubmit></label>
   <label>Ruta
@@ -38,7 +52,7 @@
 
   <section class='tarjeta'>
     <h2><%= tour.nombre %></h2>
-    <p class='sub'><%= tour.ruta %> · <%= fmt.horaRango(tour.hora_inicio, tour.hora_fin) %> · <%= tour.bus_nombre %> · <%- include('partials/estado-badge', { estado: tour.estado }) %></p>
+    <p class='sub'><%= tour.ruta %> · <%= fmt.horaRango(tour.hora_inicio, tour.hora_fin) %> · <%= tour.bus_nombre %> · Capacidad <%= tour.bus_capacidad %> asientos · <%- include('partials/estado-badge', { estado: tour.estado }) %></p>
     <div class='fila2'>
       <div class='tarjeta kpi'><span>Cupos disponibles</span><strong><%= tour.cupos_disponibles %></strong></div>
       <div class='tarjeta kpi'><span>Confirmados</span><strong><%= tour.confirmados %></strong></div>
@@ -52,21 +66,24 @@
     <% } %>
 
     <div class='leyenda'><span>□ Disponible</span><span>■ Confirmado ✓</span></div>
-    <div class='bus'>
-      <div class='bus__frente'>▲ FRENTE · SENTIDO DE MARCHA</div>
-      <div class='bus__conductor'>Conductor</div>
-      <div class='bus__cabecera'><span>VENTANA</span><span>PASILLO</span><span></span><span>PASILLO</span><span>VENTANA</span></div>
-      <% for (let i = 0; i < asientos.length; i += 4) { %>
-        <div class='bus__fila'>
-          <%- include('partials/asiento', { a: asientos[i], tour, fecha, ruta, sel, mover, editable }) %>
-          <%- include('partials/asiento', { a: asientos[i + 1], tour, fecha, ruta, sel, mover, editable }) %>
-          <span class='pasillo'></span>
-          <%- include('partials/asiento', { a: asientos[i + 2], tour, fecha, ruta, sel, mover, editable }) %>
-          <%- include('partials/asiento', { a: asientos[i + 3], tour, fecha, ruta, sel, mover, editable }) %>
-        </div>
-      <% } %>
-      <div class='bus__atras'>PARTE TRASERA</div>
-    </div>
+    <% mapas.forEach(function (mapa) { %>
+      <h3><%= mapa.bus.nombre %> · <%= mapa.bus.capacidad %> asientos</h3>
+      <div class='bus'>
+        <div class='bus__frente'>▲ FRENTE · SENTIDO DE MARCHA</div>
+        <div class='bus__conductor'>Conductor</div>
+        <div class='bus__cabecera'><span>VENTANA</span><span>PASILLO</span><span></span><span>PASILLO</span><span>VENTANA</span></div>
+        <% for (let i = 0; i < mapa.asientos.length; i += 4) { %>
+          <div class='bus__fila'>
+            <%- include('partials/asiento', { a: mapa.asientos[i], tour, fecha, ruta, sel, mover, editable }) %>
+            <%- include('partials/asiento', { a: mapa.asientos[i + 1], tour, fecha, ruta, sel, mover, editable }) %>
+            <span class='pasillo'></span>
+            <%- include('partials/asiento', { a: mapa.asientos[i + 2], tour, fecha, ruta, sel, mover, editable }) %>
+            <%- include('partials/asiento', { a: mapa.asientos[i + 3], tour, fecha, ruta, sel, mover, editable }) %>
+          </div>
+        <% } %>
+        <div class='bus__atras'>PARTE TRASERA</div>
+      </div>
+    <% }) %>
   </section>
 
   <aside class='tarjeta' id='panel'>

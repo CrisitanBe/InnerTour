@@ -11,6 +11,8 @@ INSERT INTO tours (id, nombre, ruta, fecha, hora_inicio, hora_fin, bus_id, cupos
  (3, 'Vistas del salitre',       'Baquedano',     '2026-10-10', '15:00', '17:00', 1, 32, 15, 'programado'),
  (4, 'Rutas de la memoria',      'Borde costero', '2026-10-10', '17:30', '19:30', 2, 32, 20, 'programado');
 
+INSERT INTO tour_buses (tour_id, bus_id) SELECT id, bus_id FROM tours;
+
 -- 24 inscritos del tour 1 (los 6 primeros son los del mockup)
 INSERT INTO pasajeros (nombre, correo, telefono) VALUES
  ('Ana Martínez','ana.martinez@example.com','+56 9 5555 0101'),

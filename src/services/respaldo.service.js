@@ -6,8 +6,10 @@ const db = require('../db');
 const { ErrorNegocio } = require('../middleware/errores');
 const { hoyISO } = require('../formato');
 
-const BORRAR = ['notificaciones', 'reservas', 'pasajeros', 'tours', 'asientos', 'buses', 'acceso'];
-const INSERTAR = ['buses', 'asientos', 'tours', 'pasajeros', 'reservas', 'notificaciones', 'acceso'];
+const BORRAR = ['notificaciones', 'reservas', 'pasajeros', 'tour_buses', 'tours', 'asientos', 'buses', 'acceso'];
+const INSERTAR_ANTES_DE_RELACIONES = ['buses', 'asientos', 'tours'];
+const INSERTAR_DESPUES_DE_RELACIONES = ['pasajeros', 'reservas', 'notificaciones', 'acceso'];
+const TABLAS_REQUERIDAS = [...INSERTAR_ANTES_DE_RELACIONES, ...INSERTAR_DESPUES_DE_RELACIONES];
 const INVALIDO = 'El archivo no es un respaldo válido de InnerTour.';
 
 const nombreDescarga = () => `innertour-respaldo-${hoyISO()}.db`;
@@ -24,7 +26,7 @@ function validarArchivo(ruta) {
   try {
     origen = new Database(ruta, { readonly: true, fileMustExist: true });
     const tablas = origen.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map((r) => r.name);
-    if (!INSERTAR.every((t) => tablas.includes(t))) throw new ErrorNegocio(INVALIDO);
+    if (!TABLAS_REQUERIDAS.every((t) => tablas.includes(t))) throw new ErrorNegocio(INVALIDO);
     if (origen.pragma('integrity_check', { simple: true }) !== 'ok') throw new ErrorNegocio('El respaldo está dañado.');
   } catch (e) {
     throw e.publico ? e : new ErrorNegocio(INVALIDO);
@@ -39,7 +41,11 @@ function restaurarDesdeArchivo(ruta) {
   try {
     db.transaction(() => {
       BORRAR.forEach((t) => db.exec(`DELETE FROM main.${t}`));
-      INSERTAR.forEach((t) => db.exec(`INSERT INTO main.${t} SELECT * FROM respaldo.${t}`));
+      INSERTAR_ANTES_DE_RELACIONES.forEach((t) => db.exec(`INSERT INTO main.${t} SELECT * FROM respaldo.${t}`));
+      const existeRelacion = db.prepare("SELECT 1 FROM respaldo.sqlite_master WHERE type = 'table' AND name = 'tour_buses'").get();
+      if (existeRelacion) db.exec('INSERT INTO main.tour_buses SELECT * FROM respaldo.tour_buses');
+      else db.exec('INSERT INTO main.tour_buses (tour_id, bus_id) SELECT id, bus_id FROM main.tours');
+      INSERTAR_DESPUES_DE_RELACIONES.forEach((t) => db.exec(`INSERT INTO main.${t} SELECT * FROM respaldo.${t}`));
     })();
   } catch (e) {
     throw e.publico ? e : new ErrorNegocio('No se pudo restaurar: el respaldo no coincide con esta versión de la app.');

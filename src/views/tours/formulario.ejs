@@ -1,6 +1,7 @@
 <%- include('../partials/cabecera', { titulo: modo === 'crear' ? 'Crear tour' : 'Editar tour', activo: '/tours' }) %>
 <h1><%= modo === 'crear' ? 'Crear tour' : 'Editar tour' %></h1>
 <% if (error) { %><div class='aviso aviso--error' role='alert'><%= error %></div><% } %>
+<% const busesMarcados = (t.bus_ids || []).map(Number); %>
 
 <form class='tarjeta formulario' method='post' action='<%= modo === 'crear' ? '/tours' : '/tours/' + t.id %>'>
   <label>Nombre del tour
@@ -14,13 +15,17 @@
     <label>Hora de inicio <input type='time' name='hora_inicio' value='<%= t.hora_inicio || '' %>' required></label>
     <label>Hora de término <input type='time' name='hora_fin' value='<%= t.hora_fin || '' %>' required></label>
   </div>
-  <label>Bus
-    <select name='bus_id' required>
-      <% buses.forEach(function (b) { %><option value='<%= b.id %>' <%= Number(t.bus_id) === b.id ? 'selected' : '' %>><%= b.nombre %> · <%= b.capacidad %> asientos</option><% }) %>
-    </select></label>
+  <fieldset class='seleccion-buses' data-tour-buses>
+    <legend>Buses asignados</legend>
+    <% buses.forEach(function (b) { %>
+      <label><input type='checkbox' name='bus_ids' value='<%= b.id %>' data-capacidad='<%= b.capacidad %>' <%= busesMarcados.includes(b.id) ? 'checked' : '' %>>
+        <span><%= b.nombre %> · <%= b.capacidad %> asientos</span></label>
+    <% }) %>
+    <p>Capacidad de los buses seleccionados: <strong><output data-capacidad-total><%= capacidad %></output> asientos</strong></p>
+  </fieldset>
   <div class='fila2'>
-    <label>Cupos totales <input type='number' name='cupos_totales' min='1' max='60' value='<%= t.cupos_totales || 32 %>' required></label>
-    <label>Mínimo requerido <input type='number' name='minimo_requerido' min='1' max='60' value='<%= t.minimo_requerido || 20 %>' required></label>
+    <label>Cupos totales <input type='number' name='cupos_totales' min='1' max='<%= capacidad || 60 %>' value='<%= t.cupos_totales || capacidad || 1 %>' required></label>
+    <label>Mínimo requerido <input type='number' name='minimo_requerido' min='1' max='<%= t.cupos_totales || capacidad || 60 %>' value='<%= t.minimo_requerido || Math.min(20, capacidad || 20) %>' required></label>
   </div>
   <% if (modo === 'editar' && resumen) { %>
     <%- include('../partials/minimo-bar', { confirmados: resumen.confirmados, minimo: resumen.minimo_requerido, faltan: resumen.faltan }) %>

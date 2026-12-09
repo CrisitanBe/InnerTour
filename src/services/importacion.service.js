@@ -86,6 +86,8 @@ const crearTransaccion = db.transaction((t, personas, archivo) => {
   const tourId = db.prepare(`INSERT INTO tours (nombre, ruta, fecha, hora_inicio, hora_fin, bus_id, cupos_totales, minimo_requerido)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
     .run(t.nombre, t.ruta, t.fecha, t.hora_inicio, t.hora_fin, t.bus_id, t.cupos_totales, t.minimo_requerido).lastInsertRowid;
+  db.prepare('INSERT INTO tour_buses (tour_id, bus_id) VALUES (?, ?)').run(tourId, t.bus_id);
+  db.prepare('UPDATE tours SET cupos_totales = cupos_totales WHERE id = ?').run(tourId);
   const upsert = db.prepare(`INSERT INTO pasajeros (nombre, correo, telefono) VALUES (?, ?, ?)
     ON CONFLICT(correo) DO UPDATE SET nombre = excluded.nombre, telefono = COALESCE(excluded.telefono, telefono)
     RETURNING id`);
