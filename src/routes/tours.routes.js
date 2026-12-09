@@ -30,10 +30,23 @@ const formulario = (modo, t, error) => {
 };
 
 router.get('/tours', (req, res) => {
-  const fecha = esFecha(req.query.fecha) ? req.query.fecha : hoyISO();
+  const tieneFecha = esFecha(req.query.fecha);
+  const fecha = tieneFecha ? req.query.fecha : hoyISO();
   const ruta = String(req.query.ruta || '');
-  const tours = ts.listarPorFecha(fecha, ruta);
-  res.render('tours/index', { fecha, ruta, tours, rutas: ts.rutas(), kpis: ts.kpis(tours), proximo: ts.proximo(tours) });
+  const tours = tieneFecha ? ts.listarPorFecha(fecha, ruta) : ts.listarTodos(ruta);
+  const todosAsistencia = tieneFecha ? ts.listarPorFecha(fecha, '') : ts.listarTodos('');
+  const baseProximo = ts.proximo(todosAsistencia.length ? todosAsistencia : tours);
+  const elegidoId = Number(req.query.asistenciaTour);
+  const asistenciaTour = todosAsistencia.find((t) => t.id === elegidoId)
+    || tours.find((t) => t.id === elegidoId)
+    || baseProximo
+    || tours[0]
+    || null;
+  res.render('tours/index', {
+    fecha, ruta, tours, opcionesAsistencia: todosAsistencia.length ? todosAsistencia : tours,
+    rutas: ts.rutas(), kpis: ts.kpis(tours),
+    proximo: asistenciaTour, asistenciaTourId: asistenciaTour ? asistenciaTour.id : null,
+  });
 });
 
 router.get('/tours/exportar', async (req, res, next) => {

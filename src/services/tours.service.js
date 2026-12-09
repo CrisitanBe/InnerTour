@@ -16,6 +16,10 @@ const SQL_LISTA = `SELECT t.*,
 function listarPorFecha(fecha, ruta = '') {
   return db.prepare(`${SQL_LISTA} WHERE t.fecha = ? AND (? = '' OR t.ruta = ?) ORDER BY t.hora_inicio`).all(fecha, ruta, ruta);
 }
+
+function listarTodos(ruta = '') {
+  return db.prepare(`${SQL_LISTA} WHERE (? = '' OR t.ruta = ?) ORDER BY t.fecha DESC, t.hora_inicio`).all(ruta, ruta);
+}
 const rutas = () => db.prepare('SELECT DISTINCT ruta FROM tours ORDER BY ruta').all().map((r) => r.ruta);
 const buses = () => db.prepare('SELECT * FROM buses ORDER BY nombre').all();
 const busesTour = (tourId) => db.prepare(`SELECT b.* FROM tour_buses tb JOIN buses b ON b.id = tb.bus_id
@@ -161,5 +165,5 @@ function iniciarEmbarque(id) {
   db.prepare("UPDATE tours SET embarque_iniciado_en = datetime('now') WHERE id = ? AND embarque_iniciado_en IS NULL").run(id);
 }
 
-module.exports = { ESTADOS, listarPorFecha, rutas, buses, obtener, obtenerOError, paraSelector, tourPorDefecto,
+module.exports = { ESTADOS, listarPorFecha, listarTodos, rutas, buses, obtener, obtenerOError, paraSelector, tourPorDefecto,
   busesTour, kpis, proximo, validar, crear, actualizar, cancelar, reactivar, marcarRealizado, eliminar, iniciarEmbarque };

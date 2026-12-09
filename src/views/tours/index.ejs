@@ -57,8 +57,22 @@
 </section>
 
 <% if (proximo) { %>
+<% const listaAsistencia = (typeof opcionesAsistencia !== 'undefined' && opcionesAsistencia.length) ? opcionesAsistencia : tours; %>
 <section class='tarjeta'>
   <h2>Control de asistencia</h2>
+  <% if (listaAsistencia && listaAsistencia.length > 1) { %>
+    <form class='filtros' method='get' action='/tours'>
+      <input type='hidden' name='fecha' value='<%= fecha %>'>
+      <input type='hidden' name='ruta' value='<%= ruta %>'>
+      <label>Tour
+        <select name='asistenciaTour' data-autosubmit>
+          <% listaAsistencia.forEach(function (t) { %>
+            <option value='<%= t.id %>' <%= t.id === asistenciaTourId ? 'selected' : '' %>><%= t.nombre %> · <%= t.hora_inicio %></option>
+          <% }) %>
+        </select>
+      </label>
+    </form>
+  <% } %>
   <p><strong><%= proximo.nombre %></strong> · <%= proximo.hora_inicio %></p>
   <p class='grande'><%= proximo.asistieron %> de <%= proximo.confirmados %> asistieron</p>
   <a class='btn btn--primario' href='/tours/<%= proximo.id %>/asistencia'><%= proximo.embarque_iniciado_en ? 'Marcar asistencia' : 'Iniciar embarque' %></a>
