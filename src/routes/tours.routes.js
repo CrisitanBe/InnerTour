@@ -29,21 +29,29 @@ const formulario = (modo, t, error) => {
   };
 };
 
+function leerUltimoAsistencia(req) {
+  const cab = String(req.get('cookie') || '');
+  for (const parte of cab.split(';')) {
+    const idx = parte.indexOf('=');
+    if (idx > -1 && parte.slice(0, idx).trim() === 'ultimo_asistencia_tour') {
+      const n = Number(parte.slice(idx + 1).trim());
+      if (Number.isInteger(n) && n > 0) return n;
+    }
+  }
+  return null;
+}
+
 router.get('/tours', (req, res) => {
   const tieneFecha = esFecha(req.query.fecha);
   const fecha = tieneFecha ? req.query.fecha : hoyISO();
   const ruta = String(req.query.ruta || '');
   const tours = tieneFecha ? ts.listarPorFecha(fecha, ruta) : ts.listarTodos(ruta);
-  const todosAsistencia = tieneFecha ? ts.listarPorFecha(fecha, '') : ts.listarTodos('');
-  const baseProximo = ts.proximo(todosAsistencia.length ? todosAsistencia : tours);
-  const elegidoId = Number(req.query.asistenciaTour);
-  const asistenciaTour = todosAsistencia.find((t) => t.id === elegidoId)
-    || tours.find((t) => t.id === elegidoId)
-    || baseProximo
-    || tours[0]
-    || null;
+  const opcionesAsistencia = tieneFecha ? ts.listarPorFecha(fecha, '') : ts.listarTodos('');
+  const baseLista = opcionesAsistencia.length ? opcionesAsistencia : tours;
+  const elegidoId = Number(req.query.asistenciaTour) || leerUltimoAsistencia(req);
+  const asistenciaTour = baseLista.find((t) => t.id === elegidoId) || ts.proximo(baseLista) || tours[0] || null;
   res.render('tours/index', {
-    fecha, ruta, tours, opcionesAsistencia: todosAsistencia.length ? todosAsistencia : tours,
+    fecha, ruta, tours, opcionesAsistencia: baseLista,
     rutas: ts.rutas(), kpis: ts.kpis(tours),
     proximo: asistenciaTour, asistenciaTourId: asistenciaTour ? asistenciaTour.id : null,
   });
@@ -100,6 +108,7 @@ router.post('/tours/:id/eliminar', accion('eliminar'));
 
 router.get('/tours/:id/asistencia', (req, res) => {
   const tour = ts.obtenerOError(Number(req.params.id));
+  res.cookie('ultimo_asistencia_tour', String(tour.id), { httpOnly: true, sameSite: 'lax', path: '/' });
   const q = String(req.query.q || '').slice(0, 60);
   res.render('tours/asistencia', { tour, q, personas: rs.listarEmbarque(tour.id, q) });
 });
