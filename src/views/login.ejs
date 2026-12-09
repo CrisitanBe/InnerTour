@@ -1,7 +1,12 @@
-<%- include('partials/cabecera', { titulo: 'Iniciar sesión', activo: '', sinMenu: true }) %>
-<section class='tarjeta formulario'>
+
+<%- include('partials/cabecera', { titulo: 'Iniciar sesión', activo: '', sinMenu: true, bodyClase: 'fondo-imagen fondo-login' }) %>
+<section class='tarjeta tarjeta--vidrio formulario centrado'>
+  <div class='marca' data-logo>
+    <img src='/img/logo.png' alt='InnerTour'>
+    <span class='marca__texto'>InnerTour</span>
+  </div>
   <h1>Iniciar sesión</h1>
-  <p class='sub'>Panel interno de InnerTour</p>
+  <p class='sub'>Panel interno de InnerTour · Antofagasta</p>
   <% if (error) { %><div class='aviso aviso--error' role='alert'><%= error %></div><% } %>
   <form method='post' action='/login'>
     <input type='hidden' name='volver' value='<%= volver %>'>
@@ -9,6 +14,5 @@
     <label>Contraseña <input type='password' name='clave' autocomplete='current-password' required autofocus></label>
     <button class='btn btn--primario' type='submit'>Entrar</button>
   </form>
-  <p class='sub'><a href='/privacidad'>Privacidad</a></p>
 </section>
 <%- include('partials/pie') %>

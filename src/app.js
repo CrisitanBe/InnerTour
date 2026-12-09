@@ -28,6 +28,7 @@ app.use(helmet({ referrerPolicy: { policy: 'same-origin' }, contentSecurityPolic
 app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 app.use('/css', express.static(path.join(__dirname, '..', 'public', 'css')));
 app.use('/js', express.static(path.join(__dirname, '..', 'public', 'js')));
+app.use('/img', express.static(path.join(__dirname, '..', 'public', 'img')));
 
 app.get('/salud', (req, res) => res.send('OK'));
 app.get('/robots.txt', (req, res) => res.type('text/plain')

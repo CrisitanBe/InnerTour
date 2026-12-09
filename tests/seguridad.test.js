@@ -35,7 +35,22 @@ test('sin sesión, una acción POST responde 401', async () => {
 
 test('/salud y /privacidad son públicas', async () => {
   assert.strictEqual((await request(app).get('/salud')).text, 'OK');
-  assert.strictEqual((await request(app).get('/privacidad')).status, 200);
+  const login = await request(app).get('/login');
+  assert.strictEqual(login.status, 200);
+  assert.match(login.text, /class='fondo-imagen fondo-login'/);
+  const privacidad = await request(app).get('/privacidad');
+  assert.strictEqual(privacidad.status, 200);
+  assert.match(privacidad.text, /class='fondo-imagen fondo-privacidad'/);
+});
+
+test('las imágenes públicas se sirven desde /img', async () => {
+  const logo = await request(app).get('/img/logo.png');
+  assert.strictEqual(logo.status, 200);
+  assert.match(logo.headers['content-type'], /^image\/png/);
+
+  const galeria = await request(app).get('/img/gallery-muelle.jpg');
+  assert.strictEqual(galeria.status, 200);
+  assert.match(galeria.headers['content-type'], /^image\/jpeg/);
 });
 
 test('una contraseña incorrecta responde 401 con mensaje claro', async () => {
@@ -51,6 +66,14 @@ test('admin / 1111 entra y ve los tours del seed', async () => {
   const p = await request(app).get('/tours?fecha=2026-10-10').set('Cookie', sesion);
   assert.strictEqual(p.status, 200);
   assert.match(p.text, /Historias de Baquedano/);
+  assert.match(p.text, /Fecha y hora/);
+  assert.match(p.text, /sábado, 10 de octubre de 2026/);
+  const respaldo = await request(app).get('/respaldo').set('Cookie', sesion);
+  assert.strictEqual(respaldo.status, 200);
+  assert.match(respaldo.text, /class='fondo-imagen fondo-respaldo'/);
+  assert.doesNotMatch(respaldo.text, /Respaldo en la nube|Desactivado\. Para respaldar automáticamente/);
+  assert.match(respaldo.text, /Descargar respaldo/);
+  assert.match(respaldo.text, /Restaurar respaldo/);
 });
 
 test('crea buses personalizados y los muestra en un tour con varios buses', async () => {

@@ -8,13 +8,16 @@
 <link rel='stylesheet' href='/css/app.css'>
 <script src='/js/app.js' defer></script>
 </head>
-<body>
+<body class='<%= typeof bodyClase !== 'undefined' ? bodyClase : '' %>'>
 <header class='barra'>
-    <a class='logo' href='/tours'>InnerTour</a>
+    <a class='logo' href='/tours' data-logo>
+      <img src='/img/logo.png' alt='InnerTour'>
+      <span class='logo__texto'>InnerTour</span>
+    </a>
     <% if (sesion && !(typeof sinMenu !== 'undefined' && sinMenu)) { %>
         <%- include('navegacion') %>
-        <form class='salir' method='post' action='/logout'><button 
-class='btn'>Salir</button></form>
+        <form class='salir' method='post' action='/logout'><button class='btn'>Salir</button></form>
     <% } %>
 </header>
 <main>
+

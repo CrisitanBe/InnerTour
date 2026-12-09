@@ -85,33 +85,30 @@
         <% } else { %>
           <form method='post' action='/personas/<%= tour.id %>/<%= persona.id %>/desconfirmar' data-confirmar='¿Marcar a esta persona como sin confirmar?'><button class='btn'>Marcar como sin confirmar</button></form>
         <% } %>
-        <details>
-          <summary>Editar datos</summary>
-          <form method='post' action='/personas/<%= tour.id %>/<%= persona.id %>/datos'>
-            <label>Nombre <input name='nombre' value='<%= persona.nombre %>' required maxlength='100'></label>
-            <label>Correo <input type='email' name='correo' value='<%= persona.correo %>' required></label>
-            <label>Teléfono <input name='telefono' value='<%= persona.telefono || '' %>' maxlength='20'></label>
-            <button class='btn btn--primario'>Guardar cambios</button>
-          </form>
-        </details>
-      <% } %>
-      <% if (editable) { %>
-        <form method='post' action='/personas/<%= tour.id %>/<%= persona.id %>/eliminar' data-confirmar='¿Eliminar a esta persona del sistema? Se borrarán sus datos de todos los tours.'>
+        <hr style='margin: 18px 0;'>
+        <h3>Editar datos</h3>
+        <form method='post' action='/personas/<%= tour.id %>/<%= persona.id %>/datos'>
+          <label>Nombre <input name='nombre' value='<%= persona.nombre %>' required maxlength='100'></label>
+          <label>Correo <input type='email' name='correo' value='<%= persona.correo %>' required></label>
+          <label>Teléfono <input name='telefono' value='<%= persona.telefono || '' %>' maxlength='20'></label>
+          <button class='btn btn--primario'>Guardar cambios</button>
+        </form>
+        <form style='margin-top: 10px;' method='post' action='/personas/<%= tour.id %>/<%= persona.id %>/eliminar' data-confirmar='¿Eliminar a esta persona del sistema? Se borrarán sus datos de todos los tours.'>
           <button class='btn btn--peligro'>Eliminar persona</button>
         </form>
       <% } %>
     <% } %>
+
     <% if (editable) { %>
-      <details>
-        <summary>Agregar persona</summary>
-        <form method='post' action='/personas/<%= tour.id %>/nueva'>
-          <label>Nombre <input name='nombre' required maxlength='100'></label>
-          <label>Correo <input type='email' name='correo' required></label>
-          <label>Teléfono <input name='telefono' maxlength='20'></label>
-          <p class='sub'>Los datos se usan solo para organizar este tour. Más información en <a href='/privacidad'>Privacidad</a>.</p>
-          <button class='btn btn--primario'>Agregar persona</button>
-        </form>
-      </details>
+      <hr style='margin: 22px 0;'>
+      <h3>Agregar persona</h3>
+      <form method='post' action='/personas/<%= tour.id %>/nueva'>
+        <label>Nombre <input name='nombre' required maxlength='100'></label>
+        <label>Correo <input type='email' name='correo' required></label>
+        <label>Teléfono <input name='telefono' maxlength='20'></label>
+        <p class='sub'>Los datos se usan solo para organizar este tour. Más información en <a href='/privacidad'>Privacidad</a>.</p>
+        <button class='btn btn--primario'>Agregar persona</button>
+      </form>
     <% } %>
   </aside>
 </div>

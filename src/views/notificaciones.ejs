@@ -1,6 +1,6 @@
-<%- include('partials/cabecera', { titulo: 'Gestión y notificaciones', activo: '/notificaciones' }) %>
-<h1>Gestión y notificaciones</h1>
-<p class='sub'>Revisa los avisos del sistema y administra la seguridad de la cuenta.</p>
+<%- include('partials/cabecera', { titulo: 'Trazabilidad y seguridad', activo: '/notificaciones' }) %>
+<h1>Trazabilidad y seguridad</h1>
+<p class='sub'>Revisa el historial de movimientos del sistema y administra la seguridad de la cuenta.</p>
 
 <section class='tarjeta' id='seguridad'>
   <h2>Seguridad de la cuenta</h2>
@@ -16,16 +16,16 @@
 </section>
 
 <div class='encabezado'>
-  <div><h2>Centro de notificaciones</h2><p class='sub'><%= conteos.sin_leer %> sin leer</p></div>
+  <div><h2>Registro de trazabilidad</h2><p class='sub'><%= conteos.sin_leer %> registros sin revisar</p></div>
   <% if (conteos.sin_leer > 0) { %>
     <form method='post' action='/notificaciones/leer-todas'>
       <input type='hidden' name='categoria' value='<%= categoria %>'>
-      <button class='btn'>Marcar todas como leídas</button>
+      <button class='btn'>Marcar todos como revisados</button>
     </form>
   <% } %>
 </div>
 <div class='chips'>
-  <a class='chip-filtro <%= categoria === '' ? 'activo' : '' %>' href='/notificaciones'>Todas · <%= conteos.todas %></a>
+  <a class='chip-filtro <%= categoria === '' ? 'activo' : '' %>' href='/notificaciones'>Todos · <%= conteos.todas %></a>
   <a class='chip-filtro <%= categoria === 'operacion' ? 'activo' : '' %>' href='/notificaciones?categoria=operacion'>Operación · <%= conteos.operacion %></a>
   <a class='chip-filtro <%= categoria === 'sistema' ? 'activo' : '' %>' href='/notificaciones?categoria=sistema'>Sistema · <%= conteos.sistema %></a>
 </div>
@@ -38,11 +38,11 @@
       <% if (!n.leida) { %>
         <form method='post' action='/notificaciones/<%= n.id %>/leida'>
           <input type='hidden' name='categoria' value='<%= categoria %>'>
-          <button class='btn'>Marcar como leída</button>
+          <button class='btn'>Marcar como revisado</button>
         </form>
       <% } %>
     </p>
   </article>
 <% }) %>
-<% if (!lista.length) { %><p>No hay notificaciones.</p><% } %>
+<% if (!lista.length) { %><p>No hay registros en la trazabilidad.</p><% } %>
 <%- include('partials/pie') %>

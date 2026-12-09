@@ -1,7 +1,7 @@
-<% const enlaces = [['/tours', 'Tours'], ['/bus', 'Bus y cupos'], ['/personas', 'Personas'], ['/importar', 'Importar Excel'], ['/notificaciones', 'Notificaciones']]; %>
+<% const enlaces = [['/tours', 'Tours'], ['/bus', 'Bus y cupos'], ['/personas', 'Personas'], ['/importar', 'Importar Excel'], ['/notificaciones', 'Trazabilidad']]; %>
 <nav class='nav-inferior' aria-label='Principal'>
   <% enlaces.forEach(function (e) { %>
     <% const claseActiva = (typeof activo !== 'undefined' && activo === e[0]) ? 'activa' : ''; %>
-    <a href='<%= e[0] %>' class='<%= claseActiva %>' aria-label='<%= e[1] %>'><span class='nav-inferior__texto <%= e[0] === "/notificaciones" ? "nav-inferior__texto--notif" : "" %>'><% if (e[0] === '/notificaciones') { %><span>Notifica</span><span>ciones</span><% } else { %><%= e[1] %><% } %></span><% if (e[0] === '/notificaciones' && sinLeer > 0) { %><span class='contador'><%= sinLeer %></span><% } %></a>
+    <a href='<%= e[0] %>' class='<%= claseActiva %>' aria-label='<%= e[1] %>'><span class='nav-inferior__texto'><%= e[1] %></span><% if (e[0] === '/notificaciones' && sinLeer > 0) { %><span class='contador'><%= sinLeer %></span><% } %></a>
   <% }) %>
 </nav>

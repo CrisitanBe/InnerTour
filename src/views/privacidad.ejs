@@ -1,11 +1,22 @@
-<%- include('partials/cabecera', { titulo: 'Privacidad', activo: '' }) %>
-<h1>Privacidad</h1>
-<section class='tarjeta'>
-    <p>InnerTour usa tu nombre, correo y teléfono solo para organizar tu 
-participación en el tour y avisarte de cambios. No compartimos tus datos con 
-terceros, salvo los servicios de alojamiento y respaldo que usamos para 
-operar la aplicación.</p>
-    <p>Puedes pedir ver, corregir o eliminar tus datos escribiendo a <strong>
-[correo de contacto de InnerTour: completar con el cliente]</strong>.</p>
-</section>
+
+<%- include('partials/cabecera', { titulo: 'Privacidad', activo: '', bodyClase: 'fondo-imagen fondo-privacidad' }) %>
+<div class='centrado centrado--ancho'>
+  <section class='tarjeta tarjeta--vidrio texto-claro'>
+    <div class='marca' data-logo>
+      <img src='/img/logo.png' alt='InnerTour'>
+      <span class='marca__texto'>InnerTour</span>
+    </div>
+    <h1>Privacidad</h1>
+    <p>Este panel interno de InnerTour es de uso operativo y exclusivo de Leonidas Salvatierra, para gestionar tours, cupos, asistencia y registros de pasajeros en Antofagasta.</p>
+    <p>Los datos de nombre, correo y teléfono se registran únicamente para organizar cada tour, controlar el embarque y mantener la trazabilidad interna del servicio, sin compartirse con terceros fuera de la operación y respaldo del sistema.</p>
+    <p class='lugar'>InnerTour · Antofagasta, Chile</p>
+    <p class='acciones'>
+      <% if (!sesion) { %>
+        <a class='btn btn--primario' href='/login'>Volver al inicio de sesión</a>
+      <% } else { %>
+        <a class='btn btn--primario' href='/tours'>Volver al panel</a>
+      <% } %>
+    </p>
+  </section>
+</div>
 <%- include('partials/pie') %>

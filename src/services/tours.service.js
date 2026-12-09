@@ -33,7 +33,7 @@ function obtenerOError(id) {
   return t;
 }
 
-function tourPorDefecto() {                       // el próximo tour desde hoy, o el último que existe
+function tourPorDefecto() {
   const t = db.prepare('SELECT id FROM tours WHERE fecha >= ? ORDER BY fecha, hora_inicio LIMIT 1').get(hoyISO())
     || db.prepare('SELECT id FROM tours ORDER BY fecha DESC, hora_inicio DESC LIMIT 1').get();
   return t ? t.id : null;
@@ -91,7 +91,10 @@ function crear(d) {
     return id;
   });
   try {
-    return crearTransaccion();
+    const id = crearTransaccion();
+    notif.crear({ categoria: 'operacion', tipo: 'tour_creado', titulo: 'Tour creado', tourId: id,
+      mensaje: `Se creó el tour ${t.nombre} (${t.ruta}) para el ${t.fecha} de ${t.hora_inicio} a ${t.hora_fin}.` });
+    return id;
   } catch (e) { throw traducirErrorBD(e); }
 }
 
@@ -134,13 +137,14 @@ function cambiarEstado(id, estado) {
 function cancelar(id) {
   const t = obtenerOError(id);
   if (t.estado === 'realizado') throw new ErrorNegocio('Este tour está Realizado y no se puede cancelar.');
+  if (t.confirmados > 0) throw new ErrorNegocio('No se puede cancelar un tour que tiene personas confirmadas.');
   cambiarEstado(id, 'cancelado');
 }
 
 function reactivar(id) {
   const t = obtenerOError(id);
   if (t.estado !== 'cancelado') throw new ErrorNegocio('Solo se pueden reactivar tours Cancelados.');
-  db.prepare("UPDATE tours SET estado = 'por_confirmar' WHERE id = ?").run(id);   // luego se recalcula
+  db.prepare("UPDATE tours SET estado = 'por_confirmar' WHERE id = ?").run(id);
   recalcularEstado(id);
 }
 
@@ -153,10 +157,20 @@ function marcarRealizado(id) {
 
 function eliminar(id) {
   const t = obtenerOError(id);
-  if (t.estado === 'realizado' || t.estado === 'cancelado')
-    throw new ErrorNegocio(`Este tour está ${ESTADOS[t.estado]} y no se puede modificar.`);
-  if (t.confirmados > 0) throw new ErrorNegocio('Este tour tiene confirmados. Cancélalo en vez de eliminarlo.');
-  db.prepare('DELETE FROM tours WHERE id = ?').run(id);
+  if (t.estado === 'realizado')
+    throw new ErrorNegocio(`Este tour está ${ESTADOS[t.estado]} y no se puede eliminar.`);
+  if (t.estado !== 'cancelado' && t.confirmados > 0)
+    throw new ErrorNegocio('Este tour tiene confirmados. Cancélalo primero antes de eliminarlo.');
+  const borrarTour = db.transaction(() => {
+    db.prepare('DELETE FROM reservas WHERE tour_id = ?').run(id);
+    db.prepare('DELETE FROM tour_buses WHERE tour_id = ?').run(id);
+    db.prepare('DELETE FROM tours WHERE id = ?').run(id);
+  });
+  try {
+    borrarTour();
+    notif.crear({ categoria: 'operacion', tipo: 'tour_eliminado', titulo: 'Tour eliminado',
+      mensaje: `Se eliminó el tour ${t.nombre} (${t.ruta}) del ${t.fecha}.` });
+  } catch (e) { throw traducirErrorBD(e); }
 }
 
 function iniciarEmbarque(id) {

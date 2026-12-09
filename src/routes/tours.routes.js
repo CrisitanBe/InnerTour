@@ -42,8 +42,9 @@ function leerUltimoAsistencia(req) {
 }
 
 router.get('/tours', (req, res) => {
-  const tieneFecha = esFecha(req.query.fecha);
-  const fecha = tieneFecha ? req.query.fecha : hoyISO();
+  const mostrarTodos = req.query.todos === '1';
+  const tieneFecha = !mostrarTodos && esFecha(req.query.fecha);
+  const fecha = esFecha(req.query.fecha) ? req.query.fecha : hoyISO();
   const ruta = String(req.query.ruta || '');
   const tours = tieneFecha ? ts.listarPorFecha(fecha, ruta) : ts.listarTodos(ruta);
   const opcionesAsistencia = tieneFecha ? ts.listarPorFecha(fecha, '') : ts.listarTodos('');

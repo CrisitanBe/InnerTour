@@ -1,0 +1,1516 @@
+====================================================================
+ARCHIVO: public/css/app.css
+====================================================================
+:root { --texto:#12213F; --fondo:#F5F7FB; --borde:#D5DBE8; --primario:#2B4BCF; --ok:#0B8A4B; --ocupado:#1F3A93; --peligro:#8A1C1C; --suave:#4A5878; }
+* { box-sizing: border-box; }
+body { margin:0; font:18px/1.5 Inter, system-ui, Arial, sans-serif; 
+color:var(--texto); background:var(--fondo); padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px)); }
+a { color:var(--primario); }
+h1 { font-size:28px; margin:8px 0 4px; }
+h2 { font-size:22px; margin:0 0 8px; }
+main { max-width:1200px; margin:0 auto; padding:16px; }
+.barra { background:#fff; border-bottom:1px solid var(--borde); padding:8px 
+16px; }
+.logo { font-weight:700; font-size:22px; text-decoration:none; color:var(--texto); }
+.sub { color:var(--suave); margin:0 0 12px; font-size:16px; }
+.grande { font-size:30px; font-weight:700; margin:8px 0; }
+.tarjeta { background:#fff; border:1px solid var(--borde); border-radius:12px; padding:16px; margin-bottom:16px; }
+.encabezado { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 20px; border-radius:10px; border:2px solid var(--primario); background:#fff; color:var(--primario); font:inherit; font-weight:600; cursor:pointer; text-decoration:none; }
+.btn--primario { background:var(--primario); color:#fff; }
+.btn--peligro { border-color:var(--peligro); color:var(--peligro); }
+.aviso { background:#FFF3CD; color:#5C3B00; border:1px solid #E9C46A; border-radius:10px; padding:12px 16px; margin:12px 0; }
+.aviso--error { background:#FBE0E0; color:var(--peligro); border-color:#E39A9A; }
+.kpis { display:grid; grid-template-columns:1fr; gap:12px; }
+.kpi span, .kpi small { display:block; color:var(--suave); font-size:16px; }
+.kpi strong { display:block; font-size:30px; }
+.filtros { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; 
+margin-bottom:12px; }
+.filtros label { margin:0; }
+input, select { min-height:48px; font:inherit; padding:0 12px; border:1px 
+solid var(--borde); border-radius:10px; background:#fff; width:100%; }
+.filtros input, .filtros select { width:auto; }
+label { display:block; font-weight:600; margin-bottom:12px; }
+
+label input, label select { margin-top:4px; font-weight:400; }
+.fila2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.formulario { max-width:640px; }
+.seleccion-buses { border:1px solid var(--borde); border-radius:10px; padding:12px; margin:0 0 12px; }
+.seleccion-buses legend { font-weight:600; padding:0 6px; }
+.seleccion-buses label { display:flex; align-items:center; gap:10px; min-height:48px; margin:0; }
+.seleccion-buses input { width:24px; min-height:24px; margin:0; }
+.acciones { display:flex; gap:12px; flex-wrap:wrap; }
+.acciones form, .lista form { margin:0; }
+.tabla { width:100%; border-collapse:collapse; }
+.tabla th, .tabla td { text-align:left; padding:10px 8px; border-bottom:1px 
+solid var(--borde); vertical-align:middle; }
+.tabla tr.activa { background:#E7ECFF; }
+.tabla-scroll { overflow-x:auto; }
+.badge { display:inline-flex; align-items:center; gap:5px; max-width:100%; padding:4px 10px; border-radius:999px; font-size:16px; font-weight:600; line-height:1.3; white-space:nowrap; vertical-align:middle; }
+.badge__icon { flex:0 0 auto; line-height:1; }
+.badge__texto { min-width:0; }
+.badge--por_confirmar { background:#FFF3CD; color:#7A4B00; }
+.badge--programado { background:#D9F2E3; color:#0B5D2E; }
+.badge--realizado { background:#E3E8EF; color:#1F2A44; }
+.badge--cancelado { background:#FBE0E0; color:#8A1C1C; }
+.chip { display:inline-block; background:#D9F2E3; color:#0B5D2E; border-radius:999px; padding:2px 10px; font-size:15px; font-weight:600; }
+.contador { background:#C62828; color:#fff; border-radius:999px; padding:0 
+8px; font-size:13px; margin-left:4px; }
+.minimo { border-radius:10px; padding:12px 16px; margin:12px 0; }
+.minimo--pendiente { background:#FFF3CD; color:#5C3B00; }
+.minimo--ok { background:#D9F2E3; color:#0B5D2E; }
+.minimo__barra { display:block; width:100%; height:14px; margin-top:8px; }
+.nav-inferior { position:fixed; bottom:0; left:0; right:0; display:flex; width:100%; min-width:0;
+background:#fff; border-top:1px solid var(--borde); z-index:5; }
+.nav-inferior a { position:relative; flex:1 1 0; min-width:0; min-height:64px; display:flex; align-items:center;
+justify-content:center; text-align:center; font-size:18px; color:var(--texto); text-decoration:none; }
+.nav-inferior__texto { max-width:100%; }
+.nav-inferior a.activa { color:var(--primario); font-weight:700; border-top:3px solid var(--primario); }
+.pie { text-align:center; font-size:14px; color:var(--suave); padding:16px; }
+.barra { display:flex; justify-content:space-between; align-items:center; }
+.salir { margin:0 0 0 auto; }
+.barra .btn { width:auto; min-height:48px; padding:0 14px; }
+
+.chips { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+.chip-filtro { min-height:48px; display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border:2px solid var(--borde); border-radius:999px; text-decoration:none; color:var(--texto); background:#fff;
+font-weight:600; }
+.chip-filtro.activo { border-color:var(--primario); background:#E7ECFF; }
+.paginacion { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:12px; }
+
+.lista { list-style:none; padding:0; margin:0; }
+.lista li { display:flex; justify-content:space-between; align-items:center; 
+gap:12px; padding:10px 0; border-bottom:1px solid var(--borde); }
+.barra-fija { position:sticky; bottom:70px; background:#fff; border:1px solid 
+var(--borde); border-radius:12px; padding:12px; display:flex; gap:12px; 
+justify-content:space-between; align-items:center; flex-wrap:wrap; }
+.rejilla-bus, .rejilla-personas { display:grid; grid-template-columns:1fr; 
+gap:16px; }
+.rejilla-personas { min-width:0; grid-template-columns:minmax(0, 1fr); }
+.rejilla-personas > * { min-width:0; }
+.tour-tarjeta { display:block; border:2px solid var(--borde); border-radius:12px; padding:12px; margin-bottom:8px; text-decoration:none; 
+color:var(--texto); background:#fff; }
+.tour-tarjeta span { display:block; color:var(--suave); font-size:16px; }
+.tour-tarjeta.activo { border-color:var(--primario); }
+.solo-movil { display:block; }
+.solo-pc { display:none; }
+.leyenda { display:flex; gap:16px; flex-wrap:wrap; font-size:16px; margin:8px 
+0; }
+
+.bus { max-width:340px; margin:12px auto; padding:12px; border:2px solid 
+var(--borde); border-radius:28px; background:#EEF2FA; }
+.bus__frente, .bus__atras { text-align:center; font-size:13px; color:var(--suave); margin:4px 0 8px; }
+.bus__conductor { text-align:center; font-size:14px; background:#fff; border-radius:12px; padding:8px; margin-bottom:8px; }
+.bus__cabecera, .bus__fila { display:grid; grid-template-columns:1fr 1fr 24px 
+1fr 1fr; gap:8px; align-items:center; margin-bottom:8px; }
+.bus__cabecera { font-size:11px; text-align:center; color:var(--suave); }
+.bus__fila form { display:contents; }
+.asiento { display:flex; align-items:center; justify-content:center; min-height:48px; min-width:44px; border-radius:10px; font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
+.asiento--libre { background:#fff; border:2px solid var(--ok); color:#0B5D2E; 
+}
+
+.asiento--confirmado { background:var(--ocupado); border:2px solid var(--ocupado); color:#fff; }
+.asiento--confirmado span { margin-left:4px; font-size:14px; }
+.asiento--activo { outline:4px solid #F2B600; }
+.notif { border-left:6px solid var(--borde); }
+.notif--nueva { border-left-color:var(--primario); }
+.notif--minimo { background:#FFF3CD; }
+.persona-fila { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.presente { min-height:56px; font-size:20px; }
+
+@media (max-width:639px) {
+    .btn { width:100%; }
+    .filtros label { width:100%; min-width:0; }
+    .filtros select[name='tour'] { display:block; width:100%; min-width:0; max-width:100%; text-overflow:ellipsis; }
+    .fila2 { grid-template-columns:1fr; }
+    .nav-inferior { padding-bottom:env(safe-area-inset-bottom, 0px); }
+    .nav-inferior a { flex-direction:column; padding:8px 2px 4px; font-size:14px; line-height:1.15; }
+    .nav-inferior__texto { overflow-wrap:normal; }
+    .nav-inferior__texto--notif > span { display:block; }
+    .nav-inferior .contador { position:absolute; top:2px; right:3px; margin:0; padding:0 5px; }
+    .tabla--tarjetas thead { display:none; }
+    .tabla--tarjetas { display:block; width:100%; min-width:0; }
+    .tabla--tarjetas tbody { display:block; width:100%; }
+    .tabla--tarjetas tr { display:block; border:1px solid var(--borde); border-radius:12px; padding:8px; margin-bottom:12px; background:#fff; }
+    .tabla--tarjetas td { display:grid; grid-template-columns:minmax(0, 48%) minmax(0, 1fr); align-items:center; gap:8px; min-width:0; border:0; padding:6px 4px; overflow-wrap:anywhere; }
+    .tabla--tarjetas td .badge { white-space:normal; }
+    .tabla--tarjetas td[data-et]::before { content:attr(data-et); font-weight:600; }
+}
+
+@media (min-width:1024px) {
+    body { padding-bottom:0; }
+    .barra { display:flex; align-items:center; gap:24px; }
+    .nav-inferior { position:static; border:0; background:none; }
+    .nav-inferior a { min-height:48px; padding:0 14px; font-size:17px; }
+    .nav-inferior a.activa { border-top:0; border-bottom:3px solid var(--primario); }
+    .kpis { grid-template-columns:repeat(3, 1fr); }
+    .rejilla-bus { grid-template-columns:260px 1fr 320px; }
+    .rejilla-personas { grid-template-columns:minmax(0, 2fr) minmax(0, 1fr); }
+    .solo-movil { display:none; }
+    .solo-pc { display:block; }
+    .barra-fija { bottom:0; }
+}
+
+====================================================================
+ARCHIVO: public/js/app.js
+====================================================================
+// Formularios o campos con data-autosubmit se envían al cambiar (filtros, archivo)
+document.addEventListener('change', (e) => {
+    const el = e.target;
+    if (el.matches('[data-autosubmit]') && el.form) el.form.submit();
+    const f = el.closest('form[data-autoguardar]');
+    if (f) f.submit();
+});
+document.addEventListener('change', (e) => {
+    const el = e.target;
+    if (!el.matches('[data-tour-buses] input[name="bus_ids"]')) return;
+    const grupo = el.closest('[data-tour-buses]');
+    const formulario = grupo.closest('form');
+    const cupos = formulario.querySelector('[name="cupos_totales"]');
+    const minimo = formulario.querySelector('[name="minimo_requerido"]');
+    const salida = grupo.querySelector('[data-capacidad-total]');
+    const anterior = Number(cupos.max);
+    const valorAnterior = Number(cupos.value);
+    const capacidad = [...grupo.querySelectorAll('input[name="bus_ids"]:checked')]
+        .reduce((total, bus) => total + Number(bus.dataset.capacidad), 0);
+    salida.textContent = String(capacidad);
+    cupos.max = String(capacidad || 60);
+    minimo.max = String(capacidad || 60);
+    if (valorAnterior > capacidad || valorAnterior === anterior) cupos.value = String(capacidad || 1);
+    if (Number(minimo.value) > Number(cupos.value)) minimo.value = cupos.value;
+});
+// Formularios con data-confirmar piden confirmación antes de enviarse
+document.addEventListener('submit', (e) => {
+    const msg = e.target.getAttribute('data-confirmar');
+    if (msg && !window.confirm(msg)) e.preventDefault();
+});
+// Enlaces con data-volver vuelven a la página anterior
+document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-volver]');
+    if (b) { e.preventDefault(); window.history.back(); }
+});
+
+====================================================================
+ARCHIVO: src/views/partials/cabecera.ejs
+====================================================================
+<!doctype html>
+<html lang='es'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='robots' content='noindex, nofollow'>
+<title><%= titulo %> · InnerTour</title>
+<link rel='stylesheet' href='/css/app.css'>
+<script src='/js/app.js' defer></script>
+</head>
+<body class='<%= typeof bodyClase !== 'undefined' ? bodyClase : '' %>'>
+<header class='barra'>
+    <a class='logo' href='/tours'>
+      <img src='/img/logo.png' alt='InnerTour' style='height: 36px; width: auto; max-width: 150px; object-fit: contain; vertical-align: middle;' onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
+      <span>InnerTour</span>
+    </a>
+    <% if (sesion && !(typeof sinMenu !== 'undefined' && sinMenu)) { %>
+        <%- include('navegacion') %>
+        <form class='salir' method='post' action='/logout'><button class='btn'>Salir</button></form>
+    <% } %>
+</header>
+<main>
+
+====================================================================
+ARCHIVO: src/views/partials/pie.ejs
+====================================================================
+</main>
+<footer class='pie'>InnerTour<% if (sesion) { %> · Panel interno · <a href='/respaldo'>Respaldo</a><% } %> · <a href='/privacidad'>Privacidad</a></footer>
+</body>
+</html>
+
+====================================================================
+ARCHIVO: src/views/partials/navegacion.ejs
+====================================================================
+<% const enlaces = [['/tours', 'Tours'], ['/bus', 'Bus y cupos'], ['/personas', 'Personas'], ['/importar', 'Importar Excel'], ['/notificaciones', 'Trazabilidad']]; %>
+<nav class='nav-inferior' aria-label='Principal'>
+  <% enlaces.forEach(function (e) { %>
+    <% const claseActiva = (typeof activo !== 'undefined' && activo === e[0]) ? 'activa' : ''; %>
+    <a href='<%= e[0] %>' class='<%= claseActiva %>' aria-label='<%= e[1] %>'><span class='nav-inferior__texto'><%= e[1] %></span><% if (e[0] === '/notificaciones' && sinLeer > 0) { %><span class='contador'><%= sinLeer %></span><% } %></a>
+  <% }) %>
+</nav>
+
+====================================================================
+ARCHIVO: src/views/login.ejs
+====================================================================
+<%- include('partials/cabecera', { titulo: 'Iniciar sesión', activo: '', sinMenu: true, bodyClase: 'fondo-login' }) %>
+<style>
+  body.fondo-login {
+    min-height: 100vh;
+    background: linear-gradient(rgba(244, 246, 250, 0.80), rgba(244, 246, 250, 0.88)), url('/img/gallery-museo-trenes.jpg') center/cover no-repeat fixed;
+  }
+  .login-logo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .login-logo img {
+    height: 44px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+  }
+  @media (max-width: 640px) {
+    body.fondo-login {
+      background-attachment: scroll;
+    }
+    .tarjeta.formulario {
+      margin: 12px;
+      padding: 18px;
+    }
+  }
+</style>
+<section class='tarjeta formulario'>
+  <div class='login-logo'>
+    <img src='/img/logo.png' alt='InnerTour' onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
+    <strong>InnerTour</strong>
+  </div>
+  <h1>Iniciar sesión</h1>
+  <p class='sub'>Panel interno de InnerTour</p>
+  <% if (error) { %><div class='aviso aviso--error' role='alert'><%= error %></div><% } %>
+  <form method='post' action='/login'>
+    <input type='hidden' name='volver' value='<%= volver %>'>
+    <label>Usuario <input name='usuario' value='<%= usuario || 'admin' %>' autocomplete='username' required maxlength='40'></label>
+    <label>Contraseña <input type='password' name='clave' autocomplete='current-password' required autofocus></label>
+    <button class='btn btn--primario' type='submit'>Entrar</button>
+  </form>
+</section>
+<%- include('partials/pie') %>
+
+====================================================================
+ARCHIVO: src/views/privacidad.ejs
+====================================================================
+<%- include('partials/cabecera', { titulo: 'Privacidad', activo: '' }) %>
+<div class='encabezado'>
+  <div>
+    <h1>Privacidad</h1>
+  </div>
+  <% if (!sesion) { %>
+    <a class='btn btn--primario' href='/login'>Volver al inicio de sesión</a>
+  <% } else { %>
+    <a class='btn' href='/tours'>Volver al panel</a>
+  <% } %>
+</div>
+<section class='tarjeta'>
+    <div style='margin-bottom: 14px; display: flex; align-items: center;'>
+      <img src='/img/logo.png' alt='InnerTour' style='height: 38px; width: auto; max-width: 160px; object-fit: contain;' onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
+      <strong>InnerTour</strong>
+    </div>
+    <p>Este panel interno de InnerTour es de uso operativo y exclusivo de Leonidas Salvatierra para gestionar tours, cupos, asistencia y registros de pasajeros en Antofagasta.</p>
+    <p>Los datos de nombre, correo y teléfono se registran únicamente para organizar cada tour, controlar el embarque y mantener la trazabilidad interna del servicio, sin compartirse con terceros fuera de la operación y respaldo del sistema.</p>
+</section>
+<%- include('partials/pie') %>
+
+====================================================================
+ARCHIVO: src/views/personas.ejs
+====================================================================
+<%- include('partials/cabecera', { titulo: 'Personas', activo: '/personas' }) %>
+<h1>Personas y confirmaciones</h1>
+<% if (!tour) { %>
+  <section class='tarjeta'>
+    <p>Aún no hay tours. Crea uno o importa un Excel.</p>
+    <p class='acciones'><a class='btn btn--primario' href='/tours/nuevo'>Crear tour</a> <a class='btn' href='/importar'>Importar Excel</a></p>
+  </section>
+<% } else { %>
+<%
+  const base = '/personas?tour=' + tour.id;
+  const enlace = (extra) => base + '&filtro=' + filtro + '&q=' + encodeURIComponent(q) + extra;
+  const editable = tour.estado !== 'realizado' && tour.estado !== 'cancelado';
+%>
+<section class='tarjeta'>
+  <form class='filtros' method='get' action='/personas'>
+    <label>Tour
+      <select name='tour' data-autosubmit>
+        <% tours.forEach(function (t) { %><option value='<%= t.id %>' <%= t.id === tour.id ? 'selected' : '' %>><%= fmt.fechaCorta(t.fecha) %> · <%= t.nombre %></option><% }) %>
+      </select>
+    </label>
+    <a class='btn' href='/personas/exportar?tour=<%= tour.id %>'>Exportar a Excel</a>
+  </form>
+  <p class='sub'><%= fmt.fechaCorta(tour.fecha) %> · <%= fmt.horaRango(tour.hora_inicio, tour.hora_fin) %> · Ruta <%= tour.ruta %> · <%= tour.bus_nombre %> · <%- include('partials/estado-badge', { estado: tour.estado }) %></p>
+  <div class='fila2'>
+    <div class='tarjeta kpi'><span>Inscritos</span><strong><%= tour.inscritos %></strong></div>
+    <div class='tarjeta kpi'><span>Cupos disponibles</span><strong><%= tour.cupos_disponibles %> de <%= tour.cupos_totales %></strong></div>
+  </div>
+  <%- include('partials/minimo-bar', { confirmados: tour.confirmados, minimo: tour.minimo_requerido, faltan: tour.faltan }) %>
+</section>
+
+<div class='rejilla-personas'>
+  <section class='tarjeta'>
+    <h2>Personas del tour</h2>
+    <form class='filtros' method='get' action='/personas'>
+      <input type='hidden' name='tour' value='<%= tour.id %>'>
+      <input type='hidden' name='filtro' value='<%= filtro %>'>
+      <input name='q' value='<%= q %>' placeholder='Buscar nombre o correo'>
+      <button class='btn'>Buscar</button>
+    </form>
+    <div class='chips'>
+      <a class='chip-filtro <%= filtro === 'todos' ? 'activo' : '' %>' href='<%= base %>'>Todos · <%= tour.inscritos %></a>
+      <a class='chip-filtro <%= filtro === 'confirmados' ? 'activo' : '' %>' href='<%= base %>&filtro=confirmados'>Confirmados · <%= tour.confirmados %></a>
+      <a class='chip-filtro <%= filtro === 'sin_confirmar' ? 'activo' : '' %>' href='<%= base %>&filtro=sin_confirmar'>Sin confirmar · <%= tour.sin_confirmar %></a>
+    </div>
+    <% if (!lista.total) { %>
+      <p>No hay personas con estos filtros.</p>
+    <% } else { %>
+    <table class='tabla tabla--tarjetas'>
+      <thead><tr><th>Persona</th><th>Correo</th><th>Confirmación</th></tr></thead>
+      <tbody>
+      <% lista.filas.forEach(function (p) { %>
+        <tr class='<%= persona && persona.id === p.id ? 'activa' : '' %>'>
+          <td data-et='Persona'><a href='<%= enlace('&pagina=' + lista.actual + '&persona=' + p.id + '#panel') %>'><strong><%= p.nombre %></strong></a></td>
+          <td data-et='Correo'><%= p.correo %></td>
+          <td data-et='Confirmación'><% if (p.confirmado) { %><span class='badge badge--programado'>✓ Confirmado</span><% } else { %><span class='badge badge--por_confirmar'>⏳ Sin confirmar</span><% } %></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+    <div class='paginacion'>
+      <span class='sub'>Mostrando <%= lista.desde %>–<%= lista.hasta %> de <%= lista.total %> personas</span>
+      <span>
+        <% if (lista.actual > 1) { %><a class='btn' href='<%= enlace('&pagina=' + (lista.actual - 1)) %>'>Anterior</a><% } %>
+        <% if (lista.actual < lista.paginas) { %><a class='btn' href='<%= enlace('&pagina=' + (lista.actual + 1)) %>'>Siguiente</a><% } %>
+      </span>
+    </div>
+    <% } %>
+  </section>
+
+  <aside class='tarjeta' id='panel'>
+    <h2>Detalle de la persona</h2>
+    <% if (!persona) { %>
+      <p>Toca una persona de la lista para revisar sus datos.</p>
+    <% } else { %>
+      <p><strong><%= persona.nombre %></strong><br>
+        <% if (persona.confirmado) { %><span class='badge badge--programado'>✓ Confirmado</span><% } else { %><span class='badge badge--por_confirmar'>⏳ Sin confirmar</span><% } %>
+      </p>
+      <p><%= persona.correo %><br><%= persona.telefono || 'Sin teléfono' %><% if (persona.asiento) { %><br>Asiento <%= persona.asiento %><% } %></p>
+      <% if (editable) { %>
+        <% if (!persona.confirmado && tour.cupos_disponibles > 0) { %>
+          <p class='sub'>Al confirmar: <%= tour.confirmados + 1 %> confirmados y <%= tour.cupos_disponibles - 1 %> cupos disponibles.</p>
+          <form method='post' action='/personas/<%= tour.id %>/<%= persona.id %>/confirmar'><button class='btn btn--primario'>Marcar como confirmado</button></form>
+        <% } else if (!persona.confirmado) { %>
+          <p><strong>No quedan cupos disponibles.</strong></p>
+        <% } else { %>
+          <form method='post' action='/personas/<%= tour.id %>/<%= persona.id %>/desconfirmar' data-confirmar='¿Marcar a esta persona como sin confirmar?'><button class='btn'>Marcar como sin confirmar</button></form>
+        <% } %>
+        <hr style='margin: 18px 0;'>
+        <h3>Editar datos</h3>
+        <form method='post' action='/personas/<%= tour.id %>/<%= persona.id %>/datos'>
+          <label>Nombre <input name='nombre' value='<%= persona.nombre %>' required maxlength='100'></label>
+          <label>Correo <input type='email' name='correo' value='<%= persona.correo %>' required></label>
+          <label>Teléfono <input name='telefono' value='<%= persona.telefono || '' %>' maxlength='20'></label>
+          <button class='btn btn--primario'>Guardar cambios</button>
+        </form>
+        <form style='margin-top: 10px;' method='post' action='/personas/<%= tour.id %>/<%= persona.id %>/eliminar' data-confirmar='¿Eliminar a esta persona del sistema? Se borrarán sus datos de todos los tours.'>
+          <button class='btn btn--peligro'>Eliminar persona</button>
+        </form>
+      <% } %>
+    <% } %>
+
+    <% if (editable) { %>
+      <hr style='margin: 22px 0;'>
+      <h3>Agregar persona</h3>
+      <form method='post' action='/personas/<%= tour.id %>/nueva'>
+        <label>Nombre <input name='nombre' required maxlength='100'></label>
+        <label>Correo <input type='email' name='correo' required></label>
+        <label>Teléfono <input name='telefono' maxlength='20'></label>
+        <p class='sub'>Los datos se usan solo para organizar este tour. Más información en <a href='/privacidad'>Privacidad</a>.</p>
+        <button class='btn btn--primario'>Agregar persona</button>
+      </form>
+    <% } %>
+  </aside>
+</div>
+<% } %>
+<%- include('partials/pie') %>
+
+====================================================================
+ARCHIVO: src/views/notificaciones.ejs
+====================================================================
+<%- include('partials/cabecera', { titulo: 'Trazabilidad y seguridad', activo: '/notificaciones' }) %>
+<h1>Trazabilidad y seguridad</h1>
+<p class='sub'>Revisa el historial de movimientos del sistema y administra la seguridad de la cuenta.</p>
+
+<section class='tarjeta' id='seguridad'>
+  <h2>Seguridad de la cuenta</h2>
+  <p class='sub'>Usuario: admin · <%= claveCambiada ? 'Contraseña personalizada.' : 'Usas la contraseña predeterminada: cámbiala.' %></p>
+  <% if (claveOk) { %><div class='aviso' role='status'>Contraseña cambiada correctamente.</div><% } %>
+  <% if (errorClave) { %><div class='aviso aviso--error' role='alert'><%= errorClave %></div><% } %>
+  <form class='formulario' method='post' action='/notificaciones/clave'>
+    <label>Contraseña actual <input type='password' name='actual' autocomplete='current-password' required></label>
+    <label>Nueva contraseña (mínimo 8 caracteres) <input type='password' name='nueva' autocomplete='new-password' required minlength='8' maxlength='100'></label>
+    <label>Repetir nueva contraseña <input type='password' name='repetir' autocomplete='new-password' required minlength='8' maxlength='100'></label>
+    <button class='btn btn--primario'>Cambiar contraseña</button>
+  </form>
+</section>
+
+<div class='encabezado'>
+  <div><h2>Registro de trazabilidad</h2><p class='sub'><%= conteos.sin_leer %> registros sin revisar</p></div>
+  <% if (conteos.sin_leer > 0) { %>
+    <form method='post' action='/notificaciones/leer-todas'>
+      <input type='hidden' name='categoria' value='<%= categoria %>'>
+      <button class='btn'>Marcar todos como revisados</button>
+    </form>
+  <% } %>
+</div>
+<div class='chips'>
+  <a class='chip-filtro <%= categoria === '' ? 'activo' : '' %>' href='/notificaciones'>Todos · <%= conteos.todas %></a>
+  <a class='chip-filtro <%= categoria === 'operacion' ? 'activo' : '' %>' href='/notificaciones?categoria=operacion'>Operación · <%= conteos.operacion %></a>
+  <a class='chip-filtro <%= categoria === 'sistema' ? 'activo' : '' %>' href='/notificaciones?categoria=sistema'>Sistema · <%= conteos.sistema %></a>
+</div>
+<% lista.forEach(function (n) { %>
+  <article class='tarjeta notif <%= n.leida ? '' : 'notif--nueva' %> <%= n.tipo === 'minimo_pendiente' ? 'notif--minimo' : '' %>'>
+    <h2><%= n.titulo %> · <%= fmt.horaLocal(n.creada_en) %></h2>
+    <p><%= n.mensaje %></p>
+    <p class='acciones'>
+      <% if (n.tour_id) { %><a class='btn' href='/bus?fecha=<%= n.tour_fecha %>&tour=<%= n.tour_id %>'>Ver tour</a><% } %>
+      <% if (!n.leida) { %>
+        <form method='post' action='/notificaciones/<%= n.id %>/leida'>
+          <input type='hidden' name='categoria' value='<%= categoria %>'>
+          <button class='btn'>Marcar como revisado</button>
+        </form>
+      <% } %>
+    </p>
+  </article>
+<% }) %>
+<% if (!lista.length) { %><p>No hay registros en la trazabilidad.</p><% } %>
+<%- include('partials/pie') %>
+
+====================================================================
+ARCHIVO: src/views/tours/index.ejs
+====================================================================
+<%- include('../partials/cabecera', { titulo: 'Tours', activo: '/tours' }) %>
+<div class='encabezado'>
+  <div>
+    <h1>Gestión de tours</h1>
+    <p class='sub'>Administra los tours, consulta sus cupos y controla la asistencia.</p>
+  </div>
+  <a class='btn btn--primario' href='/tours/nuevo'>Crear tour</a>
+</div>
+
+<% if (!nubeActiva) { %>
+  <div class='aviso' role='status'>Los datos pueden borrarse si el servicio se reinicia. <a href='/respaldo'>Descarga un respaldo</a> al terminar el día.</div>
+<% } %>
+
+<section class='kpis'>
+  <div class='tarjeta kpi'><span>Tours del día</span><strong><%= kpis.total %></strong><small><%= fmt.fechaLarga(fecha) %></small></div>
+  <div class='tarjeta kpi'><span>Confirmados</span><strong><%= kpis.confirmados %> de <%= kpis.cupos %></strong></div>
+  <div class='tarjeta kpi'><span>Por confirmar</span><strong><%= kpis.porConfirmar %></strong>
+    <% if (kpis.primeroPorConfirmar) { %><small><a href='/bus?fecha=<%= fecha %>&tour=<%= kpis.primeroPorConfirmar %>'>Ver tour</a></small><% } %>
+  </div>
+</section>
+
+<section class='tarjeta'>
+  <form class='filtros' method='get' action='/tours'>
+    <label>Fecha <input type='date' name='fecha' value='<%= fecha %>' data-autosubmit></label>
+    <label>Ruta
+      <select name='ruta' data-autosubmit>
+        <option value=''>Todas las rutas</option>
+        <% rutas.forEach(function (r) { %><option <%= r === ruta ? 'selected' : '' %>><%= r %></option><% }) %>
+      </select>
+    </label>
+    <a class='btn' href='/tours?todos=1<%= ruta ? '&ruta=' + encodeURIComponent(ruta) : '' %>'>Mostrar tours</a>
+    <a class='btn' href='/tours/exportar?fecha=<%= fecha %>&ruta=<%= encodeURIComponent(ruta) %>'>Exportar a Excel</a>
+  </form>
+
+  <% if (!tours.length) { %>
+    <p>No hay tours para esta fecha. Pulsa <strong>Mostrar tours</strong> para ver todos los disponibles.</p>
+  <% } else { %>
+    <div class='tabla-scroll'>
+      <table class='tabla tabla--tarjetas'>
+        <thead><tr><th>Tour y ruta</th><th>Hora</th><th>Confirmados</th><th>Cupos disponibles</th><th>Estado</th><th>Asistencia</th><th></th></tr></thead>
+        <tbody>
+        <% tours.forEach(function (t) { %>
+          <tr>
+            <td data-et='Tour'><strong><%= t.nombre %></strong><br><small><%= t.ruta %></small></td>
+            <td data-et='Hora'><%= fmt.horaRango(t.hora_inicio, t.hora_fin) %></td>
+            <td data-et='Confirmados'><%= t.confirmados %> / <%= t.cupos_totales %></td>
+            <td data-et='Cupos disponibles'><%= t.cupos_disponibles %></td>
+            <td data-et='Estado'><%- include('../partials/estado-badge', { estado: t.estado }) %></td>
+            <td data-et='Asistencia'><%= t.asistieron %> / <%= t.confirmados %></td>
+            <td><a class='btn' href='/tours/<%= t.id %>/editar'>Editar tour</a></td>
+          </tr>
+        <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <p class='sub'>Mostrando 1–<%= tours.length %> de <%= tours.length %> tours</p>
+  <% } %>
+</section>
+
+<% if (proximo) { %>
+<% const listaAsistencia = (typeof opcionesAsistencia !== 'undefined' && opcionesAsistencia.length) ? opcionesAsistencia : tours; %>
+<section class='tarjeta'>
+  <h2>Control de asistencia</h2>
+  <% if (listaAsistencia && listaAsistencia.length > 1) { %>
+    <form class='filtros' method='get' action='/tours'>
+      <input type='hidden' name='fecha' value='<%= fecha %>'>
+      <input type='hidden' name='ruta' value='<%= ruta %>'>
+      <label>Tour
+        <select name='asistenciaTour' data-autosubmit>
+          <% listaAsistencia.forEach(function (t) { %>
+            <option value='<%= t.id %>' <%= t.id === asistenciaTourId ? 'selected' : '' %>><%= t.nombre %> · <%= t.hora_inicio %></option>
+          <% }) %>
+        </select>
+      </label>
+    </form>
+  <% } %>
+  <p><strong><%= proximo.nombre %></strong> · <%= proximo.hora_inicio %></p>
+  <p class='grande'><%= proximo.asistieron %> de <%= proximo.confirmados %> asistieron</p>
+  <a class='btn btn--primario' href='/tours/<%= proximo.id %>/asistencia'><%= proximo.embarque_iniciado_en ? 'Marcar asistencia' : 'Iniciar embarque' %></a>
+</section>
+<% } %>
+<%- include('../partials/pie') %>
+
+====================================================================
+ARCHIVO: src/views/tours/formulario.ejs
+====================================================================
+<%- include('../partials/cabecera', { titulo: modo === 'crear' ? 'Crear tour' : 'Editar tour', activo: '/tours' }) %>
+<h1><%= modo === 'crear' ? 'Crear tour' : 'Editar tour' %></h1>
+<% if (error) { %><div class='aviso aviso--error' role='alert'><%= error %></div><% } %>
+<% const busesMarcados = (t.bus_ids || []).map(Number); %>
+
+<form class='tarjeta formulario' method='post' action='<%= modo === 'crear' ? '/tours' : '/tours/' + t.id %>'>
+  <label>Nombre del tour
+    <input name='nombre' value='<%= t.nombre || '' %>' required minlength='3' maxlength='80'></label>
+  <label>Ruta
+    <input name='ruta' list='rutas' value='<%= t.ruta || '' %>' required maxlength='60'>
+    <datalist id='rutas'><% rutas.forEach(function (r) { %><option value='<%= r %>'><% }) %></datalist></label>
+  <label>Fecha
+    <input type='date' name='fecha' value='<%= t.fecha || '' %>' required></label>
+  <div class='fila2'>
+    <label>Hora de inicio <input type='time' name='hora_inicio' value='<%= t.hora_inicio || '' %>' required></label>
+    <label>Hora de término <input type='time' name='hora_fin' value='<%= t.hora_fin || '' %>' required></label>
+  </div>
+  <fieldset class='seleccion-buses' data-tour-buses>
+    <legend>Buses asignados</legend>
+    <% buses.forEach(function (b) { %>
+      <label><input type='checkbox' name='bus_ids' value='<%= b.id %>' data-capacidad='<%= b.capacidad %>' <%= busesMarcados.includes(b.id) ? 'checked' : '' %>>
+        <span><%= b.nombre %> · <%= b.capacidad %> asientos</span></label>
+    <% }) %>
+    <p>Capacidad de los buses seleccionados: <strong><output data-capacidad-total><%= capacidad %></output> asientos</strong></p>
+  </fieldset>
+  <div class='fila2'>
+    <label>Cupos totales <input type='number' name='cupos_totales' min='1' max='<%= capacidad || 60 %>' value='<%= t.cupos_totales || capacidad || 1 %>' required></label>
+    <label>Mínimo requerido <input type='number' name='minimo_requerido' min='1' max='<%= t.cupos_totales || capacidad || 60 %>' value='<%= t.minimo_requerido || Math.min(20, capacidad || 20) %>' required></label>
+  </div>
+  <% if (modo === 'editar' && resumen) { %>
+    <%- include('../partials/minimo-bar', { confirmados: resumen.confirmados, minimo: resumen.minimo_requerido, faltan: resumen.faltan }) %>
+  <% } %>
+  <button class='btn btn--primario' type='submit'><%= modo === 'crear' ? 'Crear tour' : 'Guardar cambios' %></button>
+</form>
+
+<% if (modo === 'editar') { %>
+<section class='tarjeta acciones'>
+  <% if (t.estado === 'cancelado') { %>
+    <form method='post' action='/tours/<%= t.id %>/reactivar'><button class='btn'>Reactivar tour</button></form>
+  <% } else if (t.estado !== 'realizado') { %>
+    <form method='post' action='/tours/<%= t.id %>/cancelar' data-confirmar='¿Cancelar este tour? Se mostrará como Cancelado.'><button class='btn'>Cancelar tour</button></form>
+    <form method='post' action='/tours/<%= t.id %>/realizado'><button class='btn'>Marcar como realizado</button></form>
+  <% } %>
+  <form method='post' action='/tours/<%= t.id %>/eliminar' data-confirmar='¿Eliminar este tour definitivamente?'><button class='btn btn--peligro'>Eliminar tour</button></form>
+</section>
+<% } %>
+<%- include('../partials/pie') %>
+
+====================================================================
+ARCHIVO: src/views/tours/asistencia.ejs
+====================================================================
+<%- include('../partials/cabecera', { titulo: 'Asistencia', activo: '/tours' }) %>
+<h1>Asistencia</h1>
+<p class='sub'><%= tour.nombre %> · <%= fmt.horaRango(tour.hora_inicio, tour.hora_fin) %> · <%= tour.bus_nombre %></p>
+
+<% if (!tour.embarque_iniciado_en) { %>
+  <section class='tarjeta'>
+    <p>El registro se habilita al iniciar el embarque.</p>
+    <p class='grande'>0 de <%= tour.confirmados %> asistieron</p>
+    <% if (tour.estado === 'realizado' || tour.estado === 'cancelado') { %>
+      <p>Este tour está <%= tour.estado === 'realizado' ? 'Realizado' : 'Cancelado' %> y no se puede modificar.</p>
+    <% } else { %>
+      <form method='post' action='/tours/<%= tour.id %>/embarque/iniciar'>
+        <button class='btn btn--primario presente'>Iniciar embarque</button>
+      </form>
+    <% } %>
+  </section>
+<% } else { %>
+  <section class='tarjeta'>
+    <p class='grande'><%= tour.asistieron %> de <%= tour.confirmados %> asistieron</p>
+    <form class='filtros' method='get' action='/tours/<%= tour.id %>/asistencia'>
+      <input name='q' value='<%= q %>' placeholder='Buscar nombre'>
+      <button class='btn'>Buscar</button>
+    </form>
+  </section>
+  <% personas.forEach(function (p) { %>
+    <div class='tarjeta persona-fila'>
+      <div><strong><%= p.nombre %></strong><br><small>Asiento <%= p.asiento || 'sin asignar' %></small></div>
+      <form method='post' action='/tours/<%= tour.id %>/asistencia/<%= p.id %>'>
+        <input type='hidden' name='q' value='<%= q %>'>
+        <input type='hidden' name='asistio' value='<%= p.asistio ? '0' : '1' %>'>
+        <button class='btn presente <%= p.asistio ? 'btn--primario' : '' %>'><%= p.asistio ? '✓ Presente' : 'Marcar presente' %></button>
+      </form>
+    </div>
+  <% }) %>
+  <% if (!personas.length) { %><p>No hay confirmados con ese nombre.</p><% } %>
+<% } %>
+<p><a class='btn' href='/tours?fecha=<%= tour.fecha %>'>Volver a Tours</a></p>
+<%- include('../partials/pie') %>
+
+
+====================================================================
+ARCHIVO: src/services/tours.service.js
+====================================================================
+const db = require('../db');
+const { ErrorNegocio, traducirErrorBD } = require('../middleware/errores');
+const { recalcularEstado } = require('./estados');
+const notif = require('./notificaciones.service');
+const { hoyISO, esFecha } = require('../formato');
+
+const RE_HORA = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
+const ESTADOS = { por_confirmar: 'Por confirmar', programado: 'Programado', realizado: 'Realizado', cancelado: 'Cancelado' };
+
+const SQL_LISTA = `SELECT t.*,
+       (SELECT group_concat(b.nombre, ', ') FROM tour_buses tb JOIN buses b ON b.id = tb.bus_id WHERE tb.tour_id = t.id) AS bus_nombre,
+       (SELECT COALESCE(SUM(b.capacidad), 0) FROM tour_buses tb JOIN buses b ON b.id = tb.bus_id WHERE tb.tour_id = t.id) AS bus_capacidad,
+       r.inscritos, r.confirmados, r.sin_confirmar, r.cupos_disponibles, r.faltan, r.asistieron
+  FROM tours t JOIN v_tour_resumen r ON r.tour_id = t.id`;
+
+function listarPorFecha(fecha, ruta = '') {
+  return db.prepare(`${SQL_LISTA} WHERE t.fecha = ? AND (? = '' OR t.ruta = ?) ORDER BY t.hora_inicio`).all(fecha, ruta, ruta);
+}
+
+function listarTodos(ruta = '') {
+  return db.prepare(`${SQL_LISTA} WHERE (? = '' OR t.ruta = ?) ORDER BY t.fecha DESC, t.hora_inicio`).all(ruta, ruta);
+}
+const rutas = () => db.prepare('SELECT DISTINCT ruta FROM tours ORDER BY ruta').all().map((r) => r.ruta);
+const buses = () => db.prepare('SELECT * FROM buses ORDER BY nombre').all();
+const busesTour = (tourId) => db.prepare(`SELECT b.* FROM tour_buses tb JOIN buses b ON b.id = tb.bus_id
+  WHERE tb.tour_id = ? ORDER BY b.nombre`).all(tourId);
+const obtener = (id) => db.prepare(`${SQL_LISTA} WHERE t.id = ?`).get(id);
+const paraSelector = () => db.prepare('SELECT id, nombre, fecha FROM tours ORDER BY fecha DESC, hora_inicio LIMIT 100').all();
+
+function obtenerOError(id) {
+  const t = obtener(id);
+  if (!t) throw new ErrorNegocio('No encontramos ese tour.', 404);
+  return t;
+}
+
+function tourPorDefecto() {
+  const t = db.prepare('SELECT id FROM tours WHERE fecha >= ? ORDER BY fecha, hora_inicio LIMIT 1').get(hoyISO())
+    || db.prepare('SELECT id FROM tours ORDER BY fecha DESC, hora_inicio DESC LIMIT 1').get();
+  return t ? t.id : null;
+}
+
+function kpis(tours) {
+  const activos = tours.filter((t) => t.estado !== 'cancelado');
+  const porConfirmar = tours.find((t) => t.estado === 'por_confirmar');
+  return {
+    total: tours.length,
+    confirmados: activos.reduce((s, t) => s + t.confirmados, 0),
+    cupos: activos.reduce((s, t) => s + t.cupos_totales, 0),
+    porConfirmar: tours.filter((t) => t.estado === 'por_confirmar').length,
+    primeroPorConfirmar: porConfirmar ? porConfirmar.id : null,
+  };
+}
+const proximo = (tours) => tours.find((t) => t.estado === 'programado' || t.estado === 'por_confirmar') || null;
+
+function validar(d, creando) {
+  const enviados = d.bus_ids === undefined ? [d.bus_id] : (Array.isArray(d.bus_ids) ? d.bus_ids : [d.bus_ids]);
+  const ids = enviados.map(Number);
+  if (!ids.length || ids.some((id) => !Number.isInteger(id) || id < 1) || new Set(ids).size !== ids.length)
+    throw new ErrorNegocio('Selecciona uno o más buses válidos.');
+  const seleccionados = db.prepare(`SELECT id, nombre, capacidad FROM buses WHERE id IN (${ids.map(() => '?').join(',')})`).all(...ids);
+  if (seleccionados.length !== ids.length) throw new ErrorNegocio('Selecciona uno o más buses válidos.');
+  const ordenados = ids.map((id) => seleccionados.find((bus) => bus.id === id));
+  const t = {
+    nombre: String(d.nombre || '').trim(), ruta: String(d.ruta || '').trim(),
+    fecha: String(d.fecha || ''), hora_inicio: String(d.hora_inicio || ''), hora_fin: String(d.hora_fin || ''),
+    bus_ids: ids, bus_id: ids[0], bus_capacidad: ordenados.reduce((suma, bus) => suma + bus.capacidad, 0),
+    cupos_totales: Number(d.cupos_totales), minimo_requerido: Number(d.minimo_requerido),
+  };
+  if (t.nombre.length < 3 || t.nombre.length > 80) throw new ErrorNegocio('Escribe un nombre de 3 a 80 caracteres.');
+  if (t.ruta.length < 2 || t.ruta.length > 60) throw new ErrorNegocio('Escribe la ruta (de 2 a 60 caracteres).');
+  if (!esFecha(t.fecha)) throw new ErrorNegocio('Elige una fecha válida.');
+  if (creando && t.fecha < hoyISO()) throw new ErrorNegocio('La fecha no puede ser anterior a hoy.');
+  if (!RE_HORA.test(t.hora_inicio) || !RE_HORA.test(t.hora_fin)) throw new ErrorNegocio('Escribe las horas con el formato HH:MM.');
+  if (t.hora_fin <= t.hora_inicio) throw new ErrorNegocio('La hora de término debe ser posterior a la de inicio.');
+  if (!Number.isInteger(t.cupos_totales) || t.cupos_totales < 1 || t.cupos_totales > t.bus_capacidad)
+    throw new ErrorNegocio(`Los cupos totales deben estar entre 1 y ${t.bus_capacidad} (capacidad total de los buses seleccionados).`);
+  if (!Number.isInteger(t.minimo_requerido) || t.minimo_requerido < 1 || t.minimo_requerido > t.cupos_totales)
+    throw new ErrorNegocio('El mínimo requerido debe estar entre 1 y los cupos totales.');
+  return t;
+}
+
+function crear(d) {
+  const t = validar(d, true);
+  const crearTransaccion = db.transaction(() => {
+    const id = Number(db.prepare(`INSERT INTO tours (nombre, ruta, fecha, hora_inicio, hora_fin, bus_id, cupos_totales, minimo_requerido)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
+      .run(t.nombre, t.ruta, t.fecha, t.hora_inicio, t.hora_fin, t.bus_id, t.cupos_totales, t.minimo_requerido).lastInsertRowid);
+    const vincular = db.prepare('INSERT INTO tour_buses (tour_id, bus_id) VALUES (?, ?)');
+    t.bus_ids.forEach((busId) => vincular.run(id, busId));
+    db.prepare('UPDATE tours SET cupos_totales = cupos_totales WHERE id = ?').run(id);
+    return id;
+  });
+  try {
+    const id = crearTransaccion();
+    notif.crear({ categoria: 'operacion', tipo: 'tour_creado', titulo: 'Tour creado', tourId: id,
+      mensaje: `Se creó el tour ${t.nombre} (${t.ruta}) para el ${t.fecha} de ${t.hora_inicio} a ${t.hora_fin}.` });
+    return id;
+  } catch (e) { throw traducirErrorBD(e); }
+}
+
+function actualizar(id, d) {
+  const antes = obtenerOError(id);
+  if (antes.estado === 'realizado' || antes.estado === 'cancelado')
+    throw new ErrorNegocio(`Este tour está ${ESTADOS[antes.estado]} y no se puede modificar.`);
+  const t = validar(d, false);
+  const busesAntes = busesTour(id).map((b) => b.id);
+  const remover = busesAntes.filter((busId) => !t.bus_ids.includes(busId));
+  const agregar = t.bus_ids.filter((busId) => !busesAntes.includes(busId));
+  const actualizarTransaccion = db.transaction(() => {
+    const quitar = db.prepare('DELETE FROM tour_buses WHERE tour_id = ? AND bus_id = ?');
+    remover.forEach((busId) => quitar.run(id, busId));
+    db.prepare(`UPDATE tours SET nombre = ?, ruta = ?, fecha = ?, hora_inicio = ?, hora_fin = ?, bus_id = ?
+      WHERE id = ?`).run(t.nombre, t.ruta, t.fecha, t.hora_inicio, t.hora_fin, t.bus_id, id);
+    const vincular = db.prepare('INSERT INTO tour_buses (tour_id, bus_id) VALUES (?, ?)');
+    agregar.forEach((busId) => vincular.run(id, busId));
+    db.prepare('UPDATE tours SET cupos_totales = ?, minimo_requerido = ? WHERE id = ?')
+      .run(t.cupos_totales, t.minimo_requerido, id);
+  });
+  try {
+    actualizarTransaccion();
+  } catch (e) { throw traducirErrorBD(e); }
+  if (remover.length || agregar.length) {
+    const nombres = t.bus_ids.map((busId) => db.prepare('SELECT nombre FROM buses WHERE id = ?').get(busId).nombre).join(', ');
+    const r = obtener(id);
+    notif.crear({ categoria: 'operacion', tipo: 'bus_asignado', titulo: 'Bus asignado', tourId: id,
+      mensaje: `${nombres} vinculados a ${t.nombre}. ${r.confirmados} confirmados · ${r.cupos_disponibles} cupos disponibles.` });
+  }
+  recalcularEstado(id);
+  notif.evaluarMinimo(id);
+}
+
+function cambiarEstado(id, estado) {
+  try { db.prepare('UPDATE tours SET estado = ? WHERE id = ?').run(estado, id); } catch (e) { throw traducirErrorBD(e); }
+  notif.avisarCambioEstado(id, estado);
+}
+
+function cancelar(id) {
+  const t = obtenerOError(id);
+  if (t.estado === 'realizado') throw new ErrorNegocio('Este tour está Realizado y no se puede cancelar.');
+  if (t.confirmados > 0) throw new ErrorNegocio('No se puede cancelar un tour que tiene personas confirmadas.');
+  cambiarEstado(id, 'cancelado');
+}
+
+function reactivar(id) {
+  const t = obtenerOError(id);
+  if (t.estado !== 'cancelado') throw new ErrorNegocio('Solo se pueden reactivar tours Cancelados.');
+  db.prepare("UPDATE tours SET estado = 'por_confirmar' WHERE id = ?").run(id);
+  recalcularEstado(id);
+}
+
+function marcarRealizado(id) {
+  const t = obtenerOError(id);
+  if (t.estado === 'realizado' || t.estado === 'cancelado') throw new ErrorNegocio(`Este tour está ${ESTADOS[t.estado]}.`);
+  if (t.fecha > hoyISO()) throw new ErrorNegocio('Solo se puede marcar como realizado desde la fecha del tour.');
+  cambiarEstado(id, 'realizado');
+}
+
+function eliminar(id) {
+  const t = obtenerOError(id);
+  if (t.estado === 'realizado')
+    throw new ErrorNegocio(`Este tour está ${ESTADOS[t.estado]} y no se puede eliminar.`);
+  if (t.estado !== 'cancelado' && t.confirmados > 0)
+    throw new ErrorNegocio('Este tour tiene confirmados. Cancélalo primero antes de eliminarlo.');
+  const borrarTour = db.transaction(() => {
+    db.prepare('DELETE FROM reservas WHERE tour_id = ?').run(id);
+    db.prepare('DELETE FROM tour_buses WHERE tour_id = ?').run(id);
+    db.prepare('DELETE FROM tours WHERE id = ?').run(id);
+  });
+  try {
+    borrarTour();
+    notif.crear({ categoria: 'operacion', tipo: 'tour_eliminado', titulo: 'Tour eliminado',
+      mensaje: `Se eliminó el tour ${t.nombre} (${t.ruta}) del ${t.fecha}.` });
+  } catch (e) { throw traducirErrorBD(e); }
+}
+
+function iniciarEmbarque(id) {
+  const t = obtenerOError(id);
+  if (t.estado === 'realizado' || t.estado === 'cancelado') throw new ErrorNegocio(`Este tour está ${ESTADOS[t.estado]}.`);
+  db.prepare("UPDATE tours SET embarque_iniciado_en = datetime('now') WHERE id = ? AND embarque_iniciado_en IS NULL").run(id);
+}
+
+module.exports = { ESTADOS, listarPorFecha, listarTodos, rutas, buses, obtener, obtenerOError, paraSelector, tourPorDefecto,
+  busesTour, kpis, proximo, validar, crear, actualizar, cancelar, reactivar, marcarRealizado, eliminar, iniciarEmbarque };
+
+====================================================================
+ARCHIVO: src/services/excel.service.js
+====================================================================
+const ExcelJS = require('exceljs');
+const db = require('../db');
+const { ErrorNegocio } = require('../middleware/errores');
+const { ESTADOS } = require('./tours.service');
+
+const COLUMNAS = ['nombre', 'correo', 'telefono', 'confirmado'];
+const NOMBRES = { nombre: 'Nombre', correo: 'Correo', telefono: 'Teléfono', confirmado: 'Confirmado' };
+const RE_CORREO = /^[^@ ]+@[^@ ]+[.][^@ ]+$/;
+const MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+
+const normalizar = (s) => String(s).normalize('NFD').replace(/[^a-zA-Z0-9 ]/g, '').trim().toLowerCase();
+
+function valorTexto(v) {
+  if (v === null || v === undefined) return '';
+  if (typeof v === 'object') {
+    if (v.result !== undefined) return String(v.result);
+    if (v.text) return String(v.text);
+    if (v.richText) return v.richText.map((t) => t.text).join('');
+    return '';
+  }
+  return String(v);
+}
+
+const limpiar = (v) => [...valorTexto(v)].filter((c) => c.charCodeAt(0) >= 32).join('').trim();
+
+async function leerPersonas(buffer) {
+  if (!buffer || buffer.length < 4 || buffer.readUInt32BE(0) !== 0x504b0304) {
+    throw new ErrorNegocio('El archivo no es un Excel válido. Debe ser .xlsx.');
+  }
+  const wb = new ExcelJS.Workbook();
+  try { await wb.xlsx.load(buffer); }
+  catch (e) { throw new ErrorNegocio('No se pudo leer el archivo. Guárdalo de nuevo como .xlsx.'); }
+
+  const hoja = wb.getWorksheet('Personas');
+  if (!hoja) throw new ErrorNegocio('No encontramos la hoja «Personas». Descarga la plantilla y vuelve a subir el archivo.');
+
+  const col = {};
+  hoja.getRow(1).eachCell((c, i) => { col[normalizar(valorTexto(c.value))] = i; });
+  for (const c of COLUMNAS) {
+    if (!col[c]) throw new ErrorNegocio(`Falta la columna ${NOMBRES[c]}. Descarga la plantilla y vuelve a subir el archivo.`);
+  }
+
+  const personas = [];
+  const errores = [];
+  const vistos = new Map();
+  const ultima = Math.min(hoja.rowCount, 5000);
+  for (let n = 2; n <= ultima; n++) {
+    const fila = hoja.getRow(n);
+    const nombre = limpiar(fila.getCell(col.nombre).value);
+    const correo = limpiar(fila.getCell(col.correo).value).toLowerCase().split(' ').join('');
+    const telefono = limpiar(fila.getCell(col.telefono).value);
+    const conf = normalizar(limpiar(fila.getCell(col.confirmado).value));
+    if (!nombre && !correo && !telefono && !conf) continue;
+    if (personas.length >= 500) throw new ErrorNegocio('El archivo tiene más de 500 personas.');
+    if (nombre.length < 2 || nombre.length > 100) errores.push(`Fila ${n}: el nombre debe tener entre 2 y 100 caracteres.`);
+    if (!RE_CORREO.test(correo)) errores.push(`Fila ${n}: el correo no es válido.`);
+    if (telefono && (telefono.length < 8 || telefono.length > 20)) errores.push(`Fila ${n}: el teléfono debe tener entre 8 y 20 caracteres.`);
+    if (vistos.has(correo)) errores.push(`Fila ${n} repite el correo de la fila ${vistos.get(correo)}.`);
+    vistos.set(correo, n);
+    personas.push({ fila: n, nombre, correo, telefono: telefono || null, confirmado: conf === 'si' });
+  }
+  if (!personas.length) throw new ErrorNegocio('El archivo no tiene personas. Completa la plantilla y vuelve a subirlo.');
+  return { personas, errores };
+}
+
+const protegerFormula = (t) => (typeof t === 'string' && /^[=+@-]/.test(t) ? `'${t}` : t);
+
+async function enviar(wb, res, nombre) {
+  res.setHeader('Content-Type', MIME);
+  res.setHeader('Content-Disposition', `attachment; filename=${nombre}`);
+  res.setHeader('Cache-Control', 'no-store');
+  await wb.xlsx.write(res);
+  res.end();
+}
+
+async function enviarPlantilla(res) {
+  const wb = new ExcelJS.Workbook();
+  const h = wb.addWorksheet('Personas');
+  h.columns = [
+    { header: 'Nombre', key: 'n', width: 30 },
+    { header: 'Correo', key: 'c', width: 34 },
+    { header: 'Teléfono', key: 't', width: 20 },
+    { header: 'Confirmado', key: 'f', width: 14 },
+  ];
+  h.addRow({ n: 'Ana Martínez', c: 'ana.martinez@example.com', t: '+56 9 5555 0101', f: 'Sí' });
+  h.addRow({ n: 'Camila Rojas', c: 'camila.rojas@example.com', t: '+56 9 5555 0102', f: 'No' });
+  h.getRow(1).font = { bold: true };
+  await enviar(wb, res, 'plantilla-personas.xlsx');
+}
+
+async function exportarAsistencia(res, fecha, ruta) {
+  let filas = db.prepare(`SELECT t.fecha, t.nombre AS tour, t.hora_inicio, t.hora_fin, t.estado, p.nombre, p.correo, p.telefono,
+      r.confirmado, r.asistio, a.numero AS asiento
+    FROM tours t JOIN reservas r ON r.tour_id = t.id JOIN pasajeros p ON p.id = r.pasajero_id
+    LEFT JOIN asientos a ON a.id = r.asiento_id
+    WHERE t.fecha = ? AND (? = '' OR t.ruta = ?) ORDER BY t.hora_inicio, p.nombre`).all(fecha, ruta, ruta);
+
+  if (!filas.length) {
+    filas = db.prepare(`SELECT t.fecha, t.nombre AS tour, t.hora_inicio, t.hora_fin, t.estado, p.nombre, p.correo, p.telefono,
+        r.confirmado, r.asistio, a.numero AS asiento
+      FROM tours t JOIN reservas r ON r.tour_id = t.id JOIN pasajeros p ON p.id = r.pasajero_id
+      LEFT JOIN asientos a ON a.id = r.asiento_id
+      WHERE (? = '' OR t.ruta = ?) ORDER BY t.fecha DESC, t.hora_inicio, p.nombre`).all(ruta, ruta);
+  }
+
+  const wb = new ExcelJS.Workbook();
+  const h = wb.addWorksheet('Asistencia');
+  h.columns = [
+    { header: 'Fecha', key: 'fecha', width: 14 },
+    { header: 'Tour', key: 'tour', width: 28 },
+    { header: 'Hora', key: 'hora', width: 14 },
+    { header: 'Estado del tour', key: 'estado', width: 16 },
+    { header: 'Persona', key: 'nombre', width: 30 },
+    { header: 'Correo', key: 'correo', width: 34 },
+    { header: 'Teléfono', key: 'telefono', width: 18 },
+    { header: 'Confirmado', key: 'confirmado', width: 12 },
+    { header: 'Asistió', key: 'asistio', width: 10 },
+    { header: 'Asiento', key: 'asiento', width: 10 },
+  ];
+  filas.forEach((f) => h.addRow({
+    fecha: f.fecha,
+    tour: protegerFormula(f.tour),
+    hora: `${f.hora_inicio}–${f.hora_fin}`,
+    estado: ESTADOS[f.estado],
+    nombre: protegerFormula(f.nombre),
+    correo: protegerFormula(f.correo),
+    telefono: protegerFormula(f.telefono || ''),
+    confirmado: f.confirmado ? 'Sí' : 'No',
+    asistio: f.asistio ? 'Sí' : 'No',
+    asiento: f.asiento || '',
+  }));
+  h.getRow(1).font = { bold: true };
+  await enviar(wb, res, `asistencia-${fecha}.xlsx`);
+}
+
+async function exportarPersonas(res, tourId) {
+  const t = db.prepare('SELECT nombre, fecha, estado FROM tours WHERE id = ?').get(tourId);
+  if (!t) throw new ErrorNegocio('No encontramos ese tour.', 404);
+  const filas = db.prepare(`SELECT p.nombre, p.correo, p.telefono, r.confirmado, r.asistio, a.numero AS asiento
+    FROM reservas r JOIN pasajeros p ON p.id = r.pasajero_id LEFT JOIN asientos a ON a.id = r.asiento_id
+    WHERE r.tour_id = ? ORDER BY p.nombre`).all(tourId);
+  const wb = new ExcelJS.Workbook();
+  const h = wb.addWorksheet('Personas');
+  h.columns = [
+    { header: 'Persona', key: 'nombre', width: 30 },
+    { header: 'Correo', key: 'correo', width: 34 },
+    { header: 'Teléfono', key: 'telefono', width: 18 },
+    { header: 'Confirmado', key: 'confirmado', width: 12 },
+    { header: 'Asistió', key: 'asistio', width: 10 },
+    { header: 'Asiento', key: 'asiento', width: 10 },
+    { header: 'Estado del tour', key: 'estado', width: 16 },
+  ];
+  filas.forEach((f) => h.addRow({
+    nombre: protegerFormula(f.nombre),
+    correo: protegerFormula(f.correo),
+    telefono: protegerFormula(f.telefono || ''),
+    confirmado: f.confirmado ? 'Sí' : 'No',
+    asistio: f.asistio ? 'Sí' : 'No',
+    asiento: f.asiento || '',
+    estado: ESTADOS[t.estado],
+  }));
+  h.getRow(1).font = { bold: true };
+  await enviar(wb, res, `personas-${t.fecha}-tour-${tourId}.xlsx`);
+}
+
+module.exports = { leerPersonas, protegerFormula, enviarPlantilla, exportarAsistencia, exportarPersonas };
+
+====================================================================
+ARCHIVO: src/services/notificaciones.service.js
+====================================================================
+const cron = require('node-cron');
+const db = require('../db');
+const config = require('../config');
+const { hoyISO } = require('../formato');
+
+function crear({ categoria, tipo, titulo, mensaje, tourId = null, clave = null }) {
+  db.prepare('INSERT OR IGNORE INTO notificaciones (categoria, tipo, titulo, mensaje, tour_id, clave_unica) VALUES (?, ?, ?, ?, ?, ?)')
+    .run(categoria, tipo, titulo, mensaje, tourId, clave);
+}
+
+function avisarCambioEstado(tourId, estado) {
+  const t = db.prepare('SELECT nombre FROM tours WHERE id = ?').get(tourId);
+  const r = db.prepare('SELECT * FROM v_tour_resumen WHERE tour_id = ?').get(tourId);
+  const texto = {
+    programado: 'quedó Programado', por_confirmar: 'volvió a Por confirmar',
+    cancelado: 'fue Cancelado', realizado: 'fue marcado como Realizado',
+  }[estado];
+  crear({ categoria: 'operacion', tipo: 'estado_actualizado', titulo: 'Estado actualizado',
+    mensaje: `${t.nombre} ${texto} con ${r.confirmados} de ${r.cupos_totales} cupos confirmados.`, tourId });
+}
+
+// Una notificación por tour y día si faltan confirmados y la fecha está dentro de ALERTA_DIAS_ANTES días.
+function evaluarMinimo(tourId) {
+  const t = db.prepare('SELECT * FROM tours WHERE id = ?').get(tourId);
+  if (!t || t.estado !== 'por_confirmar') return;
+  const dias = Math.round((Date.parse(t.fecha) - Date.parse(hoyISO())) / 86400000);
+  const r = db.prepare('SELECT * FROM v_tour_resumen WHERE tour_id = ?').get(tourId);
+  if (dias < 0 || dias > config.ALERTA_DIAS_ANTES || r.faltan <= 0) return;
+  crear({ categoria: 'operacion', tipo: 'minimo_pendiente', titulo: 'Mínimo pendiente',
+    mensaje: `${t.nombre}: ${r.confirmados} de ${r.minimo_requerido} confirmados. Faltan ${r.faltan} para realizar el tour.`,
+    tourId, clave: `minimo_pendiente:${tourId}:${hoyISO()}` });
+}
+
+function programarRevisionDiaria() {
+  cron.schedule('0 8 * * *', () => {
+    db.prepare("SELECT id FROM tours WHERE estado = 'por_confirmar' AND fecha >= ?").all(hoyISO())
+      .forEach((t) => evaluarMinimo(t.id));
+  }, { timezone: 'America/Santiago' });
+}
+
+function listar(categoria) {
+  const c = categoria === 'operacion' || categoria === 'sistema' ? categoria : '';
+  return db.prepare(`SELECT n.*, t.fecha AS tour_fecha FROM notificaciones n LEFT JOIN tours t ON t.id = n.tour_id
+    WHERE (? = '' OR n.categoria = ?) ORDER BY n.creada_en DESC, n.id DESC LIMIT 100`).all(c, c);
+}
+
+const conteos = () => db.prepare(`SELECT COUNT(*) AS todas,
+  COALESCE(SUM(categoria = 'operacion'), 0) AS operacion,
+  COALESCE(SUM(categoria = 'sistema'), 0) AS sistema,
+  COALESCE(SUM(leida = 0), 0) AS sin_leer FROM notificaciones`).get();
+
+const marcarLeida = (id) => db.prepare('UPDATE notificaciones SET leida = 1 WHERE id = ?').run(id);
+const marcarTodas = () => db.prepare('UPDATE notificaciones SET leida = 1 WHERE leida = 0').run();
+
+module.exports = { crear, avisarCambioEstado, evaluarMinimo, programarRevisionDiaria, listar, conteos, marcarLeida, marcarTodas };
+
+====================================================================
+ARCHIVO: src/routes/tours.routes.js
+====================================================================
+const router = require('express').Router();
+const ts = require('../services/tours.service');
+const rs = require('../services/reservas.service');
+const { hoyISO, esFecha } = require('../formato');
+const { ErrorNegocio } = require('../middleware/errores');
+
+router.param('id', (req, res, next, valor) => {
+  if (!/^[0-9]+$/.test(valor)) return next(new ErrorNegocio('Dirección no válida.', 404));
+  next();
+});
+
+const formulario = (modo, t, error) => {
+  const disponibles = ts.buses();
+  const enviados = t.bus_ids === undefined ? null : (Array.isArray(t.bus_ids) ? t.bus_ids : [t.bus_ids]);
+  const seleccionados = enviados || (modo === 'editar'
+    ? ts.busesTour(t.id).map((b) => b.id)
+    : (disponibles.length ? [disponibles[0].id] : []));
+  const ids = seleccionados.map(Number);
+  const capacidad = disponibles.filter((b) => ids.includes(b.id))
+    .reduce((suma, b) => suma + b.capacidad, 0);
+  const valores = { ...t, bus_ids: seleccionados };
+  if (modo === 'crear') {
+    valores.cupos_totales = valores.cupos_totales || capacidad;
+    valores.minimo_requerido = valores.minimo_requerido || Math.min(20, capacidad || 1);
+  }
+  return {
+    modo, t: valores, error, buses: disponibles, capacidad,
+    rutas: ts.rutas(), resumen: modo === 'editar' ? ts.obtener(t.id) : null,
+  };
+};
+
+function leerUltimoAsistencia(req) {
+  const cab = String(req.get('cookie') || '');
+  for (const parte of cab.split(';')) {
+    const idx = parte.indexOf('=');
+    if (idx > -1 && parte.slice(0, idx).trim() === 'ultimo_asistencia_tour') {
+      const n = Number(parte.slice(idx + 1).trim());
+      if (Number.isInteger(n) && n > 0) return n;
+    }
+  }
+  return null;
+}
+
+router.get('/tours', (req, res) => {
+  const mostrarTodos = req.query.todos === '1';
+  const tieneFecha = !mostrarTodos && esFecha(req.query.fecha);
+  const fecha = esFecha(req.query.fecha) ? req.query.fecha : hoyISO();
+  const ruta = String(req.query.ruta || '');
+  const tours = tieneFecha ? ts.listarPorFecha(fecha, ruta) : ts.listarTodos(ruta);
+  const opcionesAsistencia = tieneFecha ? ts.listarPorFecha(fecha, '') : ts.listarTodos('');
+  const baseLista = opcionesAsistencia.length ? opcionesAsistencia : tours;
+  const elegidoId = Number(req.query.asistenciaTour) || leerUltimoAsistencia(req);
+  const asistenciaTour = baseLista.find((t) => t.id === elegidoId) || ts.proximo(baseLista) || tours[0] || null;
+  res.render('tours/index', {
+    fecha, ruta, tours, opcionesAsistencia: baseLista,
+    rutas: ts.rutas(), kpis: ts.kpis(tours),
+    proximo: asistenciaTour, asistenciaTourId: asistenciaTour ? asistenciaTour.id : null,
+  });
+});
+
+router.get('/tours/exportar', async (req, res, next) => {
+  try {
+    const fecha = esFecha(req.query.fecha) ? req.query.fecha : hoyISO();
+    await require('../services/excel.service').exportarAsistencia(res, fecha, String(req.query.ruta || ''));
+  } catch (e) { next(e); }
+});
+
+router.get('/tours/nuevo', (req, res) => res.render('tours/formulario', formulario('crear', { fecha: hoyISO() }, null)));
+
+router.post('/tours', (req, res) => {
+  try {
+    const id = ts.crear(req.body);
+    res.redirect('/tours?fecha=' + ts.obtener(id).fecha);
+  } catch (e) {
+    if (!e.publico) throw e;
+    res.status(400).render('tours/formulario', formulario('crear', {
+      ...req.body, bus_ids: req.body.bus_ids === undefined ? [] : req.body.bus_ids,
+    }, e.publico));
+  }
+});
+
+router.get('/tours/:id/editar', (req, res) => {
+  res.render('tours/formulario', formulario('editar', ts.obtenerOError(Number(req.params.id)), null));
+});
+
+router.post('/tours/:id', (req, res) => {
+  const id = Number(req.params.id);
+  try {
+    ts.actualizar(id, req.body);
+    res.redirect('/tours?fecha=' + ts.obtener(id).fecha);
+  } catch (e) {
+    if (!e.publico) throw e;
+    res.status(400).render('tours/formulario', formulario('editar', {
+      ...ts.obtenerOError(id), ...req.body, bus_ids: req.body.bus_ids === undefined ? [] : req.body.bus_ids, id,
+    }, e.publico));
+  }
+});
+
+const accion = (nombre) => (req, res) => {
+  const id = Number(req.params.id);
+  const t = ts.obtenerOError(id);
+  ts[nombre](id);
+  res.redirect('/tours?fecha=' + t.fecha);
+};
+router.post('/tours/:id/cancelar', accion('cancelar'));
+router.post('/tours/:id/reactivar', accion('reactivar'));
+router.post('/tours/:id/realizado', accion('marcarRealizado'));
+router.post('/tours/:id/eliminar', accion('eliminar'));
+
+router.get('/tours/:id/asistencia', (req, res) => {
+  const tour = ts.obtenerOError(Number(req.params.id));
+  res.cookie('ultimo_asistencia_tour', String(tour.id), { httpOnly: true, sameSite: 'lax', path: '/' });
+  const q = String(req.query.q || '').slice(0, 60);
+  res.render('tours/asistencia', { tour, q, personas: rs.listarEmbarque(tour.id, q) });
+});
+
+router.post('/tours/:id/embarque/iniciar', (req, res) => {
+  const id = Number(req.params.id);
+  ts.iniciarEmbarque(id);
+  res.redirect(`/tours/${id}/asistencia`);
+});
+
+router.post('/tours/:id/asistencia/:reservaId', (req, res) => {
+  const id = Number(req.params.id);
+  rs.marcarAsistencia(rs.entero(req.params.reservaId), id, req.body.asistio === '1');
+  res.redirect(`/tours/${id}/asistencia?q=${encodeURIComponent(String(req.body.q || ''))}`);
+});
+
+module.exports = router;
+
+====================================================================
+ARCHIVO: src/routes/personas.routes.js
+====================================================================
+const router = require('express').Router();
+const ts = require('../services/tours.service');
+const rs = require('../services/reservas.service');
+const { entero } = rs;
+
+const FILTROS = ['todos', 'confirmados', 'sin_confirmar'];
+const volver = (res, tourId, reservaId) =>
+  res.redirect(`/personas?tour=${tourId}${reservaId ? '&persona=' + reservaId + '#panel' : ''}`);
+
+router.get('/personas/exportar', async (req, res, next) => {
+  try {
+    await require('../services/excel.service').exportarPersonas(res, entero(req.query.tour));
+  } catch (e) { next(e); }
+});
+
+router.get('/personas', (req, res) => {
+  const tourId = req.query.tour ? entero(req.query.tour) : ts.tourPorDefecto();
+  if (!tourId) return res.render('personas', { tour: null });
+  const tour = ts.obtenerOError(tourId);
+  const filtro = FILTROS.includes(req.query.filtro) ? req.query.filtro : 'todos';
+  const q = String(req.query.q || '').slice(0, 60);
+  res.render('personas', {
+    tour,
+    tours: ts.paraSelector(),
+    filtro,
+    q,
+    lista: rs.listarPersonas(tourId, filtro, q, req.query.pagina),
+    persona: req.query.persona ? rs.detalle(entero(req.query.persona), tourId) : null,
+  });
+});
+
+router.post('/personas/:tourId/nueva', (req, res) => {
+  const tourId = entero(req.params.tourId);
+  volver(res, tourId, rs.agregarPersona(tourId, req.body));
+});
+
+router.post('/personas/:tourId/:reservaId/confirmar', (req, res) => {
+  const tourId = entero(req.params.tourId);
+  const reservaId = entero(req.params.reservaId);
+  rs.confirmarPersona(reservaId, null, tourId);
+  volver(res, tourId, reservaId);
+});
+
+router.post('/personas/:tourId/:reservaId/desconfirmar', (req, res) => {
+  const tourId = entero(req.params.tourId);
+  const reservaId = entero(req.params.reservaId);
+  rs.desconfirmarPersona(reservaId, tourId);
+  volver(res, tourId, reservaId);
+});
+
+router.post('/personas/:tourId/:reservaId/datos', (req, res) => {
+  const tourId = entero(req.params.tourId);
+  const reservaId = entero(req.params.reservaId);
+  rs.actualizarDatos(reservaId, req.body, tourId);
+  volver(res, tourId, reservaId);
+});
+
+router.post('/personas/:tourId/:reservaId/eliminar', (req, res) => {
+  const tourId = entero(req.params.tourId);
+  rs.eliminarPersona(entero(req.params.reservaId), tourId);
+  volver(res, tourId, null);
+});
+
+module.exports = router;
+
+====================================================================
+ARCHIVO: src/routes/notificaciones.routes.js
+====================================================================
+const router = require('express').Router();
+const nf = require('../services/notificaciones.service');
+const acceso = require('../services/acceso.service');
+const { entero } = require('../services/reservas.service');
+
+const CATEGORIAS = ['operacion', 'sistema'];
+const volver = (res, categoria) => res.redirect('/notificaciones' +
+  (CATEGORIAS.includes(categoria) ? '?categoria=' + categoria : ''));
+
+const pantalla = (categoria) => ({
+  categoria,
+  lista: nf.listar(categoria),
+  conteos: nf.conteos(),
+  claveCambiada: acceso.claveCambiada(),
+});
+
+router.get('/notificaciones', (req, res) => {
+  const categoria = CATEGORIAS.includes(req.query.categoria) ? req.query.categoria : '';
+  res.render('notificaciones', {
+    ...pantalla(categoria),
+    errorClave: '',
+    claveOk: req.query.clave === 'ok',
+  });
+});
+
+router.post('/notificaciones/leer-todas', (req, res) => {
+  nf.marcarTodas();
+  volver(res, req.body.categoria);
+});
+
+router.post('/notificaciones/:id/leida', (req, res) => {
+  nf.marcarLeida(entero(req.params.id));
+  volver(res, req.body.categoria);
+});
+
+router.post('/notificaciones/clave', (req, res) => {
+  try {
+    acceso.cambiarClave(req.body.actual, req.body.nueva, req.body.repetir);
+    acceso.ponerCookie(res, acceso.crearToken());
+    res.redirect('/notificaciones?clave=ok');
+  } catch (e) {
+    if (!e.publico) throw e;
+    res.status(400).render('notificaciones', {
+      ...pantalla(''),
+      errorClave: e.publico,
+      claveOk: false,
+    });
+  }
+});
+
+module.exports = router;
+
+====================================================================
+ARCHIVO: db/schema.sql
+====================================================================
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE buses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nombre TEXT NOT NULL UNIQUE CHECK (length(trim(nombre)) >= 3),
+  capacidad INTEGER NOT NULL CHECK (capacidad BETWEEN 1 AND 60)
+);
+
+-- Un asiento por número. En el mapa: fila = (numero - 1) / 4 + 1; posiciones 1 y 2 a la izquierda, 3 y 4 a la derecha.
+CREATE TABLE asientos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  bus_id INTEGER NOT NULL REFERENCES buses(id) ON DELETE CASCADE,
+  numero INTEGER NOT NULL CHECK (numero BETWEEN 1 AND 60),
+  UNIQUE (bus_id, numero)
+);
+
+CREATE TABLE tours (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nombre TEXT NOT NULL CHECK (length(trim(nombre)) BETWEEN 3 AND 80),
+  ruta TEXT NOT NULL CHECK (length(trim(ruta)) BETWEEN 2 AND 60),
+  fecha TEXT NOT NULL CHECK (fecha GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND date(fecha) IS NOT NULL),
+  hora_inicio TEXT NOT NULL CHECK (hora_inicio GLOB '[0-2][0-9]:[0-5][0-9]'),
+  hora_fin TEXT NOT NULL CHECK (hora_fin GLOB '[0-2][0-9]:[0-5][0-9]' AND hora_fin > hora_inicio),
+  bus_id INTEGER NOT NULL REFERENCES buses(id) ON DELETE RESTRICT,
+  cupos_totales INTEGER NOT NULL CHECK (cupos_totales >= 1),
+  minimo_requerido INTEGER NOT NULL CHECK (minimo_requerido >= 1),
+  estado TEXT NOT NULL DEFAULT 'por_confirmar'
+    CHECK (estado IN ('por_confirmar','programado','realizado','cancelado')),
+  embarque_iniciado_en TEXT,
+  CHECK (minimo_requerido <= cupos_totales)
+);
+CREATE INDEX idx_tours_fecha ON tours (fecha, ruta);
+
+CREATE TABLE tour_buses (
+  tour_id INTEGER NOT NULL REFERENCES tours(id) ON DELETE CASCADE,
+  bus_id INTEGER NOT NULL REFERENCES buses(id) ON DELETE RESTRICT,
+  PRIMARY KEY (tour_id, bus_id)
+);
+CREATE INDEX idx_tour_buses_bus ON tour_buses (bus_id, tour_id);
+
+CREATE TABLE pasajeros (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nombre TEXT NOT NULL CHECK (length(trim(nombre)) BETWEEN 2 AND 100),
+  correo TEXT NOT NULL COLLATE NOCASE UNIQUE CHECK (correo LIKE '%_@_%._%'),
+  telefono TEXT CHECK (telefono IS NULL OR length(telefono) BETWEEN 8 AND 20)
+);
+
+CREATE TABLE reservas (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  tour_id INTEGER NOT NULL REFERENCES tours(id) ON DELETE CASCADE,
+  pasajero_id INTEGER NOT NULL REFERENCES pasajeros(id) ON DELETE CASCADE,
+  asiento_id INTEGER REFERENCES asientos(id) ON DELETE SET NULL,
+  confirmado INTEGER NOT NULL DEFAULT 0 CHECK (confirmado IN (0,1)),
+  asistio INTEGER NOT NULL DEFAULT 0 CHECK (asistio IN (0,1)),
+  UNIQUE (tour_id, pasajero_id),                 -- una persona no se repite en el mismo tour
+  UNIQUE (tour_id, asiento_id),                  -- un asiento no se asigna dos veces en el mismo tour
+  CHECK (asiento_id IS NULL OR confirmado = 1),  -- solo los confirmados tienen asiento
+  CHECK (asistio = 0 OR confirmado = 1)          -- solo los confirmados pueden asistir
+);
+CREATE INDEX idx_reservas_tour ON reservas (tour_id, confirmado);
+
+-- Un único administrador: usuario fijo 'admin'. Solo se guarda el hash de la contraseña, nunca la contraseña.
+CREATE TABLE acceso (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  clave_hash TEXT NOT NULL,
+  cambiada INTEGER NOT NULL DEFAULT 0 CHECK (cambiada IN (0,1))   -- 0 = todavía usa la contraseña predeterminada
+);
+
+CREATE TABLE notificaciones (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  categoria TEXT NOT NULL CHECK (categoria IN ('operacion','sistema')),
+  tipo TEXT NOT NULL CHECK (tipo IN ('minimo_pendiente','bus_asignado','estado_actualizado','importacion_validada','sistema')),
+  titulo TEXT NOT NULL,
+  mensaje TEXT NOT NULL,
+  tour_id INTEGER REFERENCES tours(id) ON DELETE CASCADE,
+  clave_unica TEXT UNIQUE,                       -- evita avisos repetidos (ej. 'minimo_pendiente:1:2026-10-10')
+  leida INTEGER NOT NULL DEFAULT 0 CHECK (leida IN (0,1)),
+  creada_en TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX idx_notif_leida ON notificaciones (leida, creada_en DESC);
+
+-- ===== ANTI-SOBREVENTA Y REGLAS DE INTEGRIDAD (triggers) =====
+
+CREATE TRIGGER trg_reservas_sobreventa_ins BEFORE INSERT ON reservas
+WHEN NEW.confirmado = 1
+BEGIN
+  SELECT RAISE(ABORT, 'SOBREVENTA: no quedan cupos disponibles en este tour')
+  WHERE (SELECT COUNT(*) FROM reservas WHERE tour_id = NEW.tour_id AND confirmado = 1)
+        >= (SELECT cupos_totales FROM tours WHERE id = NEW.tour_id);
+END;
+
+CREATE TRIGGER trg_reservas_sobreventa_upd BEFORE UPDATE OF confirmado ON reservas
+WHEN NEW.confirmado = 1 AND OLD.confirmado = 0
+BEGIN
+  SELECT RAISE(ABORT, 'SOBREVENTA: no quedan cupos disponibles en este tour')
+  WHERE (SELECT COUNT(*) FROM reservas WHERE tour_id = NEW.tour_id AND confirmado = 1)
+        >= (SELECT cupos_totales FROM tours WHERE id = NEW.tour_id);
+END;
+
+CREATE TRIGGER trg_reservas_asiento_bus_ins BEFORE INSERT ON reservas
+WHEN NEW.asiento_id IS NOT NULL
+BEGIN
+  SELECT RAISE(ABORT, 'ASIENTO_INVALIDO: el asiento no pertenece al bus del tour')
+  WHERE NOT EXISTS (SELECT 1 FROM asientos a JOIN tour_buses tb ON tb.bus_id = a.bus_id
+                    WHERE a.id = NEW.asiento_id AND tb.tour_id = NEW.tour_id);
+END;
+
+CREATE TRIGGER trg_reservas_asiento_bus_upd BEFORE UPDATE OF asiento_id, tour_id ON reservas
+WHEN NEW.asiento_id IS NOT NULL
+BEGIN
+  SELECT RAISE(ABORT, 'ASIENTO_INVALIDO: el asiento no pertenece al bus del tour')
+  WHERE NOT EXISTS (SELECT 1 FROM asientos a JOIN tour_buses tb ON tb.bus_id = a.bus_id
+                    WHERE a.id = NEW.asiento_id AND tb.tour_id = NEW.tour_id);
+END;
+
+CREATE TRIGGER trg_tours_cupos_bus_upd BEFORE UPDATE OF cupos_totales ON tours
+BEGIN
+  SELECT RAISE(ABORT, 'CUPOS_EXCEDEN_BUS: los cupos totales superan la capacidad del bus')
+  WHERE NEW.cupos_totales > COALESCE(
+    (SELECT SUM(b.capacidad) FROM tour_buses tb JOIN buses b ON b.id = tb.bus_id WHERE tb.tour_id = NEW.id),
+    (SELECT capacidad FROM buses WHERE id = NEW.bus_id)
+  );
+END;
+
+CREATE TRIGGER trg_tours_cupos_vs_confirmados BEFORE UPDATE OF cupos_totales ON tours
+BEGIN
+  SELECT RAISE(ABORT, 'CUPOS_MENOR_QUE_CONFIRMADOS: hay más confirmados que cupos totales')
+  WHERE (SELECT COUNT(*) FROM reservas WHERE tour_id = NEW.id AND confirmado = 1) > NEW.cupos_totales;
+END;
+
+CREATE TRIGGER trg_tours_bus_libre_ins BEFORE INSERT ON tours
+WHEN NEW.estado <> 'cancelado'
+BEGIN
+  SELECT RAISE(ABORT, 'BUS_OCUPADO: el bus ya tiene otro tour en ese horario')
+  WHERE EXISTS (SELECT 1 FROM tour_buses tb JOIN tours t ON t.id = tb.tour_id
+                WHERE tb.bus_id = NEW.bus_id AND t.fecha = NEW.fecha AND t.estado <> 'cancelado'
+                  AND t.hora_inicio < NEW.hora_fin AND NEW.hora_inicio < t.hora_fin);
+END;
+
+CREATE TRIGGER trg_tours_bus_libre_upd BEFORE UPDATE OF bus_id, fecha, hora_inicio, hora_fin, estado ON tours
+WHEN NEW.estado <> 'cancelado'
+BEGIN
+  SELECT RAISE(ABORT, 'BUS_OCUPADO: el bus ya tiene otro tour en ese horario')
+  WHERE EXISTS (SELECT 1 FROM tour_buses asignado
+                JOIN tour_buses ocupado ON ocupado.bus_id = asignado.bus_id
+                JOIN tours otro ON otro.id = ocupado.tour_id
+                WHERE asignado.tour_id = NEW.id AND otro.id <> NEW.id AND otro.fecha = NEW.fecha
+                  AND otro.estado <> 'cancelado' AND otro.hora_inicio < NEW.hora_fin
+                  AND NEW.hora_inicio < otro.hora_fin);
+END;
+
+CREATE TRIGGER trg_tour_buses_bus_libre_ins BEFORE INSERT ON tour_buses
+BEGIN
+  SELECT RAISE(ABORT, 'BUS_OCUPADO: el bus ya tiene otro tour en ese horario')
+  WHERE EXISTS (SELECT 1 FROM tours nuevo JOIN tours otro ON otro.fecha = nuevo.fecha
+                WHERE nuevo.id = NEW.tour_id AND nuevo.estado <> 'cancelado'
+                  AND otro.id <> nuevo.id AND otro.estado <> 'cancelado'
+                  AND otro.hora_inicio < nuevo.hora_fin AND nuevo.hora_inicio < otro.hora_fin
+                  AND EXISTS (SELECT 1 FROM tour_buses tb WHERE tb.tour_id = otro.id AND tb.bus_id = NEW.bus_id));
+END;
+
+CREATE TRIGGER trg_tour_buses_cambio_bus AFTER DELETE ON tour_buses
+BEGIN
+  UPDATE reservas SET asiento_id = NULL
+  WHERE tour_id = OLD.tour_id AND asiento_id IN (SELECT id FROM asientos WHERE bus_id = OLD.bus_id);
+END;
+
+-- ===== VISTA ÚNICA DE FÓRMULAS (sección 1.3) =====
+CREATE VIEW v_tour_resumen AS
+SELECT t.id AS tour_id,
+       t.cupos_totales,
+       t.minimo_requerido,
+       COUNT(r.id) AS inscritos,
+       COALESCE(SUM(r.confirmado), 0) AS confirmados,
+       COUNT(r.id) - COALESCE(SUM(r.confirmado), 0) AS sin_confirmar,
+       t.cupos_totales - COALESCE(SUM(r.confirmado), 0) AS cupos_disponibles,
+       MAX(0, t.minimo_requerido - COALESCE(SUM(r.confirmado), 0)) AS faltan,
+       COALESCE(SUM(r.asistio), 0) AS asistieron
+FROM tours t LEFT JOIN reservas r ON r.tour_id = t.id
+GROUP BY t.id;
+
+

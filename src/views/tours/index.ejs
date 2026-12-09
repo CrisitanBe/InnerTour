@@ -28,20 +28,21 @@
         <% rutas.forEach(function (r) { %><option <%= r === ruta ? 'selected' : '' %>><%= r %></option><% }) %>
       </select>
     </label>
+    <a class='btn' href='/tours?todos=1<%= ruta ? '&ruta=' + encodeURIComponent(ruta) : '' %>'>Mostrar tours</a>
     <a class='btn' href='/tours/exportar?fecha=<%= fecha %>&ruta=<%= encodeURIComponent(ruta) %>'>Exportar a Excel</a>
   </form>
 
   <% if (!tours.length) { %>
-    <p>No hay tours para esta fecha.</p>
+    <p>No hay tours para esta fecha. Pulsa <strong>Mostrar tours</strong> para ver todos los disponibles.</p>
   <% } else { %>
     <div class='tabla-scroll'>
       <table class='tabla tabla--tarjetas'>
-        <thead><tr><th>Tour y ruta</th><th>Hora</th><th>Confirmados</th><th>Cupos disponibles</th><th>Estado</th><th>Asistencia</th><th></th></tr></thead>
+        <thead><tr><th>Tour y ruta</th><th>Fecha y hora</th><th>Confirmados</th><th>Cupos disponibles</th><th>Estado</th><th>Asistencia</th><th></th></tr></thead>
         <tbody>
         <% tours.forEach(function (t) { %>
           <tr>
             <td data-et='Tour'><strong><%= t.nombre %></strong><br><small><%= t.ruta %></small></td>
-            <td data-et='Hora'><%= fmt.horaRango(t.hora_inicio, t.hora_fin) %></td>
+            <td data-et='Fecha y hora'><%= fmt.fechaLarga(t.fecha) %><br><strong><%= fmt.horaRango(t.hora_inicio, t.hora_fin) %></strong></td>
             <td data-et='Confirmados'><%= t.confirmados %> / <%= t.cupos_totales %></td>
             <td data-et='Cupos disponibles'><%= t.cupos_disponibles %></td>
             <td data-et='Estado'><%- include('../partials/estado-badge', { estado: t.estado }) %></td>
@@ -67,13 +68,13 @@
       <label>Tour
         <select name='asistenciaTour' data-autosubmit>
           <% listaAsistencia.forEach(function (t) { %>
-            <option value='<%= t.id %>' <%= t.id === asistenciaTourId ? 'selected' : '' %>><%= t.nombre %> · <%= t.hora_inicio %></option>
+            <option value='<%= t.id %>' <%= t.id === asistenciaTourId ? 'selected' : '' %>><%= t.nombre %> · <%= fmt.fechaCorta(t.fecha) %> · <%= t.hora_inicio %></option>
           <% }) %>
         </select>
       </label>
     </form>
   <% } %>
-  <p><strong><%= proximo.nombre %></strong> · <%= proximo.hora_inicio %></p>
+  <p><strong><%= proximo.nombre %></strong> · <%= fmt.fechaLarga(proximo.fecha) %> · <%= fmt.horaRango(proximo.hora_inicio, proximo.hora_fin) %></p>
   <p class='grande'><%= proximo.asistieron %> de <%= proximo.confirmados %> asistieron</p>
   <a class='btn btn--primario' href='/tours/<%= proximo.id %>/asistencia'><%= proximo.embarque_iniciado_en ? 'Marcar asistencia' : 'Iniciar embarque' %></a>
 </section>

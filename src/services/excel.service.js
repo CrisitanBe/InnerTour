@@ -68,6 +68,7 @@ const protegerFormula = (t) => (typeof t === 'string' && /^[=+@-]/.test(t) ? `'$
 async function enviar(wb, res, nombre) {
   res.setHeader('Content-Type', MIME);
   res.setHeader('Content-Disposition', `attachment; filename=${nombre}`);
+  res.setHeader('Cache-Control', 'no-store');
   await wb.xlsx.write(res);
   res.end();
 }
@@ -88,14 +89,24 @@ async function enviarPlantilla(res) {
 }
 
 async function exportarAsistencia(res, fecha, ruta) {
-  const filas = db.prepare(`SELECT t.nombre AS tour, t.hora_inicio, t.hora_fin, t.estado, p.nombre, p.correo, p.telefono,
+  let filas = db.prepare(`SELECT t.fecha, t.nombre AS tour, t.hora_inicio, t.hora_fin, t.estado, p.nombre, p.correo, p.telefono,
       r.confirmado, r.asistio, a.numero AS asiento
     FROM tours t JOIN reservas r ON r.tour_id = t.id JOIN pasajeros p ON p.id = r.pasajero_id
     LEFT JOIN asientos a ON a.id = r.asiento_id
     WHERE t.fecha = ? AND (? = '' OR t.ruta = ?) ORDER BY t.hora_inicio, p.nombre`).all(fecha, ruta, ruta);
+
+  if (!filas.length) {
+    filas = db.prepare(`SELECT t.fecha, t.nombre AS tour, t.hora_inicio, t.hora_fin, t.estado, p.nombre, p.correo, p.telefono,
+        r.confirmado, r.asistio, a.numero AS asiento
+      FROM tours t JOIN reservas r ON r.tour_id = t.id JOIN pasajeros p ON p.id = r.pasajero_id
+      LEFT JOIN asientos a ON a.id = r.asiento_id
+      WHERE (? = '' OR t.ruta = ?) ORDER BY t.fecha DESC, t.hora_inicio, p.nombre`).all(ruta, ruta);
+  }
+
   const wb = new ExcelJS.Workbook();
   const h = wb.addWorksheet('Asistencia');
   h.columns = [
+    { header: 'Fecha', key: 'fecha', width: 14 },
     { header: 'Tour', key: 'tour', width: 28 },
     { header: 'Hora', key: 'hora', width: 14 },
     { header: 'Estado del tour', key: 'estado', width: 16 },
@@ -107,6 +118,7 @@ async function exportarAsistencia(res, fecha, ruta) {
     { header: 'Asiento', key: 'asiento', width: 10 },
   ];
   filas.forEach((f) => h.addRow({
+    fecha: f.fecha,
     tour: protegerFormula(f.tour),
     hora: `${f.hora_inicio}–${f.hora_fin}`,
     estado: ESTADOS[f.estado],
